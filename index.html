@@ -1,909 +1,213 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة المذاكرة للاختبارات النهائية</title>
-  <!-- خط Tajawal العربي -->
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #141b26;
-      --card: #1f2937;
-      --line: #344155;
-      --tx: #e8edf5;
-      --mu: #9aa8bd;
-      --hi: #f2c14e;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--tx);
-      font: 17px/1.8 'Tajawal', Tahoma, sans-serif;
-    }
-
-    main {
-      max-width: 880px;
-      margin: auto;
-      padding: 20px 14px 48px;
-    }
-
-    h1 {
-      font-size: clamp(1.6rem, 5vw, 2.3rem);
-      line-height: 1.4;
-      margin: 20px 0 6px;
-      font-weight: 800;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      background: var(--card);
-      color: var(--tx);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 7px 16px;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
-    }
-
-    button:hover {
-      border-color: var(--hi);
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button.on, button.main {
-      background: var(--hi);
-      color: #141b26;
-      border-color: var(--hi);
-      font-weight: 800;
-    }
-
-    :focus-visible {
-      outline: 3px solid #6fb3ff;
-      outline-offset: 2px;
-    }
-
-    /* شبكة بطاقات المواد في الصفحة الرئيسية */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .grid button {
-      text-align: right;
-      padding: 22px;
-      border-inline-start: 8px solid var(--c);
-      min-height: 150px;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .grid i {
-      display: block;
-      font-style: normal;
-      font-size: 2rem;
-      color: var(--c);
-      line-height: 1.2;
-    }
-
-    .grid b {
-      display: block;
-      font-size: 1.35rem;
-      margin-top: 6px;
-    }
-
-    .grid span {
-      color: var(--mu);
-      font-size: 0.9rem;
-    }
-
-    /* شريط الأدوات والتبويبات */
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tabs button {
-      flex: 1;
-      min-width: 110px;
-      padding: 9px 6px;
-    }
-
-    /* ورقة PDF البيضاء داخل الإطار الداكن */
-    .paper {
-      background: #fbfcfe;
-      color: #22304a;
-      border-radius: 14px;
-      padding: clamp(16px, 4vw, 36px);
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48);
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .paper h2 {
-      margin: 0 0 18px;
-      text-align: center;
-      color: #ffffff;
-      background: #2b4c7e;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 1.35rem;
-    }
-
-    .paper section {
-      margin-bottom: 26px;
-    }
-
-    .paper section:last-child {
-      margin-bottom: 0;
-    }
-
-    .paper h3 {
-      background: #e8f0fb;
-      color: #1d3a66;
-      border-inline-start: 6px solid #3b78c4;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 1.1rem;
-      margin: 0 0 10px;
-    }
-
-    .paper h4 {
-      margin: 14px 0 6px;
-      color: #1d3a66;
-      font-size: 1rem;
-    }
-
-    .need {
-      background: #fff6da;
-      color: #22304a;
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin: 8px 0 12px;
-      border: 1px solid #f0dc96;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0;
-      font-size: 0.96rem;
-    }
-
-    td, th {
-      border: 1px solid #cdd8ea;
-      padding: 8px 10px;
-      vertical-align: top;
-      overflow-wrap: anywhere;
-    }
-
-    th {
-      background: #f0f5fc;
-      color: #1d3a66;
-      font-weight: 700;
-    }
-
-    .paper b {
-      color: #0f766e;
-    }
-
-    .en {
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate;
-    }
-
-    p.en, div.en {
-      margin: 6px 0;
-    }
-
-    /* بطاقات الاختبار التفاعلي */
-    .q {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-
-    .q input, .q select {
-      background: var(--bg);
-      color: var(--tx);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 10px;
-      max-width: 100%;
-    }
-
-    .q input[type="text"], .q input:not([type]) {
-      width: 100%;
-      direction: ltr;
-      margin-top: 6px;
-    }
-
-    .q label {
-      display: block;
-      cursor: pointer;
-      margin: 5px 0;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      direction: ltr;
-      margin: 8px 0;
-      min-height: 38px;
-      padding-bottom: 6px;
-    }
-
-    .ok {
-      border-color: #4ade80;
-    }
-
-    .no {
-      border-color: #f87171;
-    }
-
-    .fb {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      color: #ffc9c9;
-      font-size: 0.95rem;
-    }
-
-    #score {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--hi);
-      margin: 14px 0;
-    }
-
-    textarea {
-      width: 100%;
-      background: var(--bg);
-      color: var(--tx);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px;
-      margin-top: 6px;
-    }
-
-    /* تذييل حقوق الملكية */
-    .rights-footer {
-      text-align: center;
-      color: var(--mu);
-      font-size: 0.9rem;
-      margin-top: 26px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .paper-rights {
-      text-align: center;
-      color: #475569;
-      font-size: 0.85rem;
-      margin-top: 22px;
-      padding-top: 10px;
-      border-top: 1px solid #cdd8ea;
-      font-weight: 700;
-    }
-
-    @media (max-width: 600px) {
-      button {
-        padding: 10px 14px;
-        min-height: 44px;
-      }
-
-      .bar span {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        width: 100%;
-      }
-
-      .bar span button {
-        flex: 1;
-      }
-
-      .q select, .q input[type="text"], .q input:not([type]) {
-        min-height: 44px;
-        width: 100%;
-      }
-
-      .paper {
-        padding: 14px 12px;
-      }
-    }
-
-    /* صندوق تأكيد داخلي بديل لـ confirm() */
-    .confirm-box {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .confirm-box.show {
-      display: flex;
-    }
-
-    .confirm-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .confirm-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    /* الطباعة (PDF) */
-    #print {
-      display: none;
-    }
-
-    .pq {
-      margin-bottom: 14px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .line {
-      border-bottom: 1px solid #9fb0cc;
-      height: 34px;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-      }
-
-      body.printing #app,
-      body.printing .confirm-box {
-        display: none !important;
-      }
-
-      body.printing #print {
-        display: block !important;
-      }
-
-      main {
-        padding: 0;
-        max-width: none;
-      }
-
-      .bar, .tabs {
-        display: none !important;
-      }
-
-      .paper {
-        box-shadow: none;
-        padding: 0;
-        background: #ffffff;
-        margin-bottom: 20px;
-      }
-
-      tr, h3, .pq {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      h3 {
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      @page {
-        margin: 14mm;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة المذاكرة للاختبارات النهائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141b26;--card:#1f2937;--line:#344155;--tx:#e8edf5;--mu:#9aa8bd;--hi:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 Tajawal,Tahoma,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 14px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.4;margin:24px 0 4px}
+button,input,select{font:inherit}
+button{cursor:pointer;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 16px}
+button.on,button.main{background:var(--hi);color:#141b26;border-color:var(--hi);font-weight:800}
+:focus-visible{outline:3px solid #6fb3ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.grid button{text-align:right;padding:22px;border-inline-start:8px solid var(--c);min-height:150px}
+.grid b{display:block;font-size:1.35rem}.grid i{display:block;font-style:normal;font-size:2rem;color:var(--c)}
+.grid span{color:var(--mu);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1;padding:8px 4px}
+.paper{background:#fbfcfe;color:#22304a;border-radius:14px;padding:clamp(14px,4vw,36px);box-shadow:0 8px 30px #0008;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper h2{margin-top:0;text-align:center;color:#fff;background:#2b4c7e;border-radius:10px;padding:8px;font-size:1.35rem}
+.paper section{margin-bottom:26px}
+.paper h3{background:#e8f0fb;color:#1d3a66;border-inline-start:6px solid #3b78c4;border-radius:8px;padding:6px 12px;font-size:1.1rem}
+.need{background:#fff6da;border-radius:8px;padding:8px 12px;margin:8px 0}
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:0;min-width:460px}
+td,th{border:1px solid #cdd8ea;padding:7px 10px;vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
+th{background:#f0f5fc;color:#1d3a66;white-space:nowrap}
+.words-tbl th:first-child,.words-tbl td:first-child{width:130px;min-width:130px;white-space:nowrap;direction:ltr;text-align:left;unicode-bidi:isolate}
+.paper b{color:#0f766e}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:normal;word-break:normal}
+p.en,div.en{margin:6px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.q input,.q select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.q input{width:100%;direction:ltr}
+.q label{display:block;cursor:pointer;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin:6px 0;min-height:36px}
+.ok{border-color:#4ade80}.no{border-color:#f87171}
+.fb{margin-top:8px;border-top:1px dashed var(--line);color:#ffc9c9;padding-top:6px}
+#score{font-size:1.5rem;font-weight:800;color:var(--hi);margin:12px 0}
+textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px}
+.copy{margin-top:22px;text-align:center;color:var(--mu);font-size:.9rem}
+.paper .copy{color:#4b5e7a;border-top:1px solid #cdd8ea;padding-top:10px;margin-top:24px}
+#print{display:none}.pq{margin-bottom:12px;break-inside:avoid}.line{border-bottom:1px solid #9fb0cc;height:34px}
+@media (max-width:600px){
+  body{font-size:16px}
+  .paper{padding:14px 10px}
+  td,th{padding:6px 8px;font-size:.92rem}
+  .tabs{flex-wrap:wrap}
+  .tabs button{min-width:100px}
+}
+@media print{body{background:#fff}body.printing #app{display:none}body.printing #print{display:block}main{padding:0;max-width:none}.bar,.tabs{display:none!important}.paper{box-shadow:none;padding:0;background:#fff;margin-bottom:20px}.tbl-wrap{overflow:visible}table{min-width:0}tr,h3{break-inside:avoid}h3{break-after:avoid}@page{margin:14mm}}
+</style>
 </head>
 <body>
-  <main id="app"></main>
-  <div id="print"></div>
+<main id="app"></main>
+<div id="print"></div>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const COPY='© حقوق رائد الأبوعلي 202';
+const E=t=>`<div class="en">${t}</div>`;
+const T=(rows,cls='')=>`<div class="tbl-wrap"><table class="${cls}">${rows.map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'}${/^[\x00-\u024F→’']+$/.test(c.replace(/<[^>]+>/g,''))?' class="en"':''}>${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table></div>`;
+const subjects=[['اللغة الإنجليزية','Aa','#6fb3ff'],['الرياضيات','∑','#f2c14e'],['الفيزياء','⚛','#c79bff'],['الكيمياء','⚗','#4fd1a5'],['الأحياء','🧬','#a3d65c'],['اللغة العربية','ض','#ff8f7a']];
 
-  <!-- نافذة تأكيد مخصصة لإعادة الاختبار -->
-  <div id="confirmModal" class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <div class="confirm-card">
-      <div id="confirmTitle" style="font-weight:800;font-size:1.15rem;margin-bottom:6px;">إعادة تعيين الاختبار</div>
-      <div style="color:var(--mu);font-size:0.95rem;">هل تريد مسح جميع إجابات هذا النموذج والبدء من جديد؟</div>
-      <div class="confirm-actions">
-        <button class="main" onclick="confirmReset(true)">نعم، أعد الاختبار</button>
-        <button onclick="confirmReset(false)">إلغاء</button>
-      </div>
-    </div>
-  </div>
+const study=[['الصفحة','الموضوع','المطلوب'],
+...[['P8','Auxiliary Verbs','الأفعال المساعدة','Ex. A','1، 4، 7'],
+['P21','Vocabulary','الكلمات','Ex. A','1، 4، 6'],
+['P22','The Passive','المبني للمجهول','القاعدة + Ex. A','1، 2، 3، 4، 5'],
+['P25','Vocabulary Building','بناء المفردات','Ex. A','1، 2، 5'],
+['P55','Vocabulary','الكلمات','Ex. A','1، 2، 6'],
+['P56','Direct & Indirect Objects','المفعول به المباشر وغير المباشر','القاعدة + جمل الكتاب (6) وجمل الدفتر (3)',''],
+['P69','Vocabulary','الكلمات','Ex. A','5، 6، 7'],
+['P70','Rearrange Sentences','ترتيب الجمل','Ex. A','1، 2'],
+['P83','Vocabulary','الكلمات','Ex. A','1، 4، 5'],
+['التعبير','Essay','التعبير الكتابي','اكتب عن موضوع واحد فقط من الموضوعين، 5 جمل أو أكثر','']]
+.map(([p,en,ar,ex,n])=>[`<b>${p}</b>`,`${ar}${E(en)}`,`<bdi>${ex}</bdi>${n?'<br>أسئلة: '+n:''}`])];
 
-  <script>
-    const $ = s => document.querySelector(s);
-    const app = $('#app');
+study.push(
+['<b>الموضوع 1</b>','بعد 10 سنين'+E('After 10 years'),'اكتب وش <b>صرت</b> بعد 10 سنين، كأنها مرّت، مو وش ودك تصير.'+E('I am a ... now.')],
+['<b>الموضوع 2</b>','وظيفة الأحلام'+E('My dream job'),'اكتب عن وظيفة أحلامك.'+E('My dream job is ...')]);
 
-    // أدوات مساعدة لعرض النصوص الإنجليزية والجداول
-    const E = t => `<div class="en">${t}</div>`;
-    const T = rows => `<div class="table-wrap"><table>${rows.map((r, i) => `<tr>${r.map(c => `<${i ? 'td' : 'th'}${/^[\x00-\u024F→’'()\/.,\- ]+$/.test(String(c).replace(/<[^>]+>/g, '')) ? ' class="en"' : ''}>${c}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></div>`;
+const passive=[
+['A 92-year-old grandmother chased and caught the criminal.','The criminal was chased and caught by a 92-year-old grandmother.'],
+['The police discovered 54 money boxes in the suspect’s home.','54 money boxes were discovered in the suspect’s home (by the police).'],
+['The police found the suspect hiding in a trash can.','The suspect was found hiding in a trash can (by the police).'],
+['The jury found the suspect guilty of stealing $40,000 worth of bananas.','The suspect was found guilty of stealing $40,000 worth of bananas (by the jury).'],
+['The police will fine him for littering the sidewalk.','He will be fined for littering the sidewalk (by the police).']];
 
-    // المواد الدراسية الست
-    const subjects = [
-      ['اللغة الإنجليزية', 'Aa', '#6fb3ff'],
-      ['الرياضيات', '∑', '#f2c14e'],
-      ['الفيزياء', '⚛', '#c79bff'],
-      ['الكيمياء', '⚗', '#4fd1a5'],
-      ['الأحياء', '🧬', '#a3d65c'],
-      ['اللغة العربية', 'ض', '#ff8f7a']
-    ];
+const N=t=>`<div class="need"><strong>المطلوب في الاختبار:</strong> ${t}</div>`;
+const words=rows=>T([['الكلمة','الجواب (معناها)','بالعربي'],...rows],'words-tbl');
+const fill=rows=>T([['الجملة','الجواب'],...rows.map(([q,w,ar])=>[E(q),`<b><bdi>${w}</bdi></b><br>${ar}`])]);
 
-    // جدول التحديد (صفحات الإنجليزي المعتمدة)
-    const study = [
-      ['الصفحة', 'الموضوع', 'المطلوب'],
-      ...[
-        ['P8', 'Auxiliary Verbs', 'الأفعال المساعدة', 'Ex. A', '1، 4، 7'],
-        ['P21', 'Vocabulary', 'الكلمات', 'Ex. A', '1، 4، 6'],
-        ['P22', 'The Passive', 'المبني للمجهول', 'القاعدة + Ex. A', '1، 2، 3، 4، 5'],
-        ['P25', 'Vocabulary Building', 'بناء المفردات', 'Ex. A', '1، 2، 5'],
-        ['P55', 'Vocabulary', 'الكلمات', 'Ex. A', '1، 2، 6'],
-        ['P56', 'Direct & Indirect Objects', 'المفعول به المباشر وغير المباشر', 'القاعدة + جمل الكتاب (6) وجمل الدفتر (3)', ''],
-        ['P69', 'Vocabulary', 'الكلمات', 'Ex. A', '5، 6، 7'],
-        ['P70', 'Rearrange Sentences', 'ترتيب الجمل', 'Ex. A', '1، 2'],
-        ['P83', 'Vocabulary', 'الكلمات', 'Ex. A', '1، 4، 5'],
-        ['التعبير', 'Essay', 'التعبير الكتابي', 'اكتب عن موضوع واحد فقط من الموضوعين، 5 جمل أو أكثر', '']
-      ].map(([p, en, ar, ex, n]) => [`<b>${p}</b>`, `${ar}${E(en)}`, `<bdi>${ex}</bdi>${n ? '<br>أسئلة: ' + n : ''}`]),
-      ['<b>الموضوع 1</b>', 'بعد 10 سنين' + E('After 10 years'), 'اكتب وش <b>صرت</b> بعد 10 سنين، كأنها مرّت، مو وش ودك تصير.' + E('I am a ... now.')],
-      ['<b>الموضوع 2</b>', 'وظيفة الأحلام' + E('My dream job'), 'اكتب عن وظيفة أحلامك.' + E('My dream job is ...')]
-    ];
+const summary=[
+['الأفعال المساعدة — صفحة 8',N('حدّد الفعل المساعد في الجملة.')+'<p>الأفعال المساعدة هي <bdi>be, do, have</bdi> وتجي قبل الفعل الأساسي.</p>'+T([['الجملة','الجواب'],[E('We <b>are</b> downloading an antivirus right now.'),'<b>are</b>'],[E('<b>Did</b> you send her a message?'),'<b>Did</b>'],[E('We <b>have</b> been online for a long time.'),'<b>have</b>']])],
+['الكلمات — صفحة 21',N('اختر معنى كل كلمة.')+words([['decline','to refuse','يرفض'],['inmate','a prisoner','سجين'],['hijack','to take control of a moving vehicle by force','يختطف مركبة']])],
+['المبني للمجهول — صفحة 22',N('حوّل الجملة من <bdi>Active</bdi> (المعلوم) إلى <bdi>Passive</bdi> (المجهول).')+
+T([['المصطلح','معناه'],['Active (المعلوم)','نعرف مين سوّى الفعل، ونبدأ بالفاعل.'],['Passive (المجهول)','نبدأ بالشي اللي وقع عليه الفعل.']])+
+'<p><b>القاعدة:</b></p>'+E('object + be + V3 (+ by + subject)')+'<ol><li>خذ المفعول به وحطه أول الجملة.</li><li>حط <bdi>be</bdi> حسب الزمن: ماضي <bdi>was / were</bdi>، مستقبل <bdi>will be</bdi>.</li><li>حط التصريف الثالث للفعل <bdi>(V3)</bdi>.</li><li>الفاعل آخر الجملة بعد <bdi>by</bdi>، وتقدر تحذفه إذا مو مهم.</li></ol>'+
+passive.map((p,i)=>T([['سؤال '+(i+1),''],['Active (المعلوم)',E(p[0])],['Passive (الجواب)',E('<b>'+p[1]+'</b>')]])).join('')],
+['بناء المفردات — صفحة 25',N('أكمل الفراغ بالكلمة المناسبة.')+fill([['That watch is valuable. You should have it ____ in case it’s ever stolen.','insured','مؤمّن عليه'],['The police are looking for the ____. He has dark hair and was wearing a green shirt.','suspect','مشتبه به'],['Alex had a new house alarm ____ to keep his home safe.','installed','مركّب']])],
+['الكلمات — صفحة 55',N('أكمل الفراغ بالكلمة المناسبة.')+fill([['Two words that mean “to transmit to an audience by radio or television station” are to ____ and to ____.','air / broadcast','يبث'],['To plan something secretly is to ____.','plot','يخطط سراً'],['Something that is difficult to understand or solve is ____.','puzzling','محيّر']])],
+['المفعول به — صفحة 56',N('حدّد <bdi>DO</bdi> و <bdi>IO</bdi> في الجملة.')+T([['النوع','السؤال اللي تسأله'],['DO (المباشر)','ماذا؟ أو مَن؟'],['IO (غير المباشر)','لِمَن؟']])+'<ul><li>مع <bdi>to / for</bdi>: يجي DO ثم IO.</li><li>بدونها: يجي IO ثم DO.</li></ul><h4>جمل الكتاب</h4>'+T([['الجملة','DO','IO'],['John wrote the poem.','the poem','لا يوجد'],['John likes his new teacher.','his new teacher','لا يوجد'],['John wrote the poem for his mother.','the poem','his mother'],['John read the poem to the audience.','the poem','the audience'],['She gave me the remote control.','the remote control','me'],['She gave it to me.','it','me']])+'<h4>جمل الدفتر</h4>'+T([['الجملة','DO','IO'],['I read the book.','the book','لا يوجد'],['I read Ali’s book.','book','لا يوجد'],['I will send you an email.','an email','you']])],
+['الكلمات — صفحة 69',N('اختر معنى كل كلمة.')+words([['income','money received or earned','الدخل'],['cooperate','to work together well','يتعاون'],['respectful','polite, showing consideration','محترم']])],
+['ترتيب الجمل — صفحة 70',N('رتّب الكلمات لتكوين جملة صحيحة.')+T([['الكلمات','الجواب'],[E('he / that / bring his résumé to the interview / he recommended'),E('<b>He recommended that he bring his résumé to the interview.</b>')],[E('I / to tell me / want / you / about any problems you have'),E('<b>I want you to tell me about any problems you have.</b>')]])],
+['الكلمات — صفحة 83',N('أكمل الفراغ بالكلمة المناسبة.')+fill([['It’s freezing in here. Why is the ____ set so high?','air conditioner','مكيف الهواء'],['____ food is produced entirely without chemicals.','Organic','عضوي'],['Pollution is the ____ of many environmental problems.','source','مصدر']])]];
 
-    // جمل المبني للمجهول (صفحة 22)
-    const passive = [
-      ['A 92-year-old grandmother chased and caught the criminal.', 'The criminal was chased and caught by a 92-year-old grandmother.'],
-      ['The police discovered 54 money boxes in the suspect’s home.', '54 money boxes were discovered in the suspect’s home (by the police).'],
-      ['The police found the suspect hiding in a trash can.', 'The suspect was found hiding in a trash can (by the police).'],
-      ['The jury found the suspect guilty of stealing $40,000 worth of bananas.', 'The suspect was found guilty of stealing $40,000 worth of bananas (by the jury).'],
-      ['The police will fine him for littering the sidewalk.', 'He will be fined for littering the sidewalk (by the police).']
-    ];
+const M=(p,q,o,why)=>({t:'m',p,q,o,a:o[0],why});
+const F=(p,q,a,why,alt=[])=>({t:'f',p,q,a,why,alt});
+const O=(q,d,i,why)=>({t:'o',p:'P56',q,a:[d,i],why});
+const R=(q,w,a,why)=>({t:'r',p:'P70',q,w,a,why});
+const bank=[
+F('P8','We ____ downloading an antivirus right now.','are','مع الفاعل We والفعل المستمر الآن نستخدم are'),
+M('P8','____ you send her a message?',['Did','Are','Have'],'سؤال في الماضي والفعل send بصيغته الأساسية'),
+M('P8','We ____ been online for a long time.',['have','are','did'],'have + been للمضارع التام'),
+M('P21','What does “decline” mean?',['to refuse','a prisoner','to accept'],'decline = يرفض'),
+F('P21','A prisoner is called an ____.','inmate','inmate = سجين'),
+M('P21','To “hijack” means to…',['take control of a moving vehicle by force','work together well','plan something secretly'],'hijack = اختطاف مركبة'),
+F('P22','حوّل للمجهول: <bdi dir="ltr">'+passive[0][0]+'</bdi>',passive[0][1],'الماضي البسيط: was + V3',['The criminal was chased and caught by a 92 year old grandmother']),
+F('P22','حوّل للمجهول: <bdi dir="ltr">'+passive[4][0]+'</bdi>','He will be fined for littering the sidewalk by the police.','المستقبل: will be + V3',['He will be fined for littering the sidewalk']),
+M('P22',passive[1][0]+' → Passive:',[passive[1][1],'54 money boxes was discovered in the suspect’s home.','54 money boxes discovered the police.'],'الجمع يأخذ were + V3'),
+M('P22',passive[2][0]+' → Passive:',[passive[2][1],'The suspect found hiding in a trash can.','The suspect is found hide in a trash can.'],'was + found'),
+M('P22',passive[3][0]+' → Passive:',[passive[3][1],'The jury was found guilty by the suspect.','The suspect were found guilty.'],'المفعول به the suspect مفرد: was found'),
+F('P25','You should have your valuable watch ____ in case it’s stolen.','insured','insured = مؤمّن عليه'),
+M('P25','The police are looking for the ____. He has dark hair.',['suspect','source','income'],'suspect = مشتبه به'),
+F('P25','Alex had a new house alarm ____ to keep his home safe.','installed','installed = مُركّب'),
+F('P55','To ____ or to air means to transmit by radio or television.','broadcast','broadcast = يبث'),
+M('P55','To plan something secretly is to…',['plot','air','decline'],'plot = يخطط سراً'),
+F('P55','Something difficult to understand or solve is ____.','puzzling','puzzling = محيّر'),
+O('John wrote the poem for his mother.','the poem','his mother','القصيدة هي المكتوبة (DO) ولأجل أمه (IO)'),
+O('She gave me the remote control.','the remote control','me','أعطت ماذا؟ الريموت. لمن؟ لي'),
+O('I read Ali’s book.','book','لا يوجد','المفعول به المباشر هو book فقط'),
+M('P69','income means:',['money received or earned','polite, showing consideration','to work together well'],'income = الدخل'),
+F('P69','To work together well is to ____.','cooperate','cooperate = يتعاون'),
+M('P69','A polite person who shows consideration is…',['respectful','puzzling','organic'],'respectful = محترم'),
+R('رتّب الجملة (1)',['he','that','bring his résumé to the interview','He recommended'],'He recommended that he bring his résumé to the interview.','recommend that + فاعل + الفعل المجرد'),
+R('رتّب الجملة (2)',['about any problems you have','to tell me','I','you','want'],'I want you to tell me about any problems you have.','want + شخص + to + فعل'),
+F('P83','It’s freezing! Why is the ____ set so high?','air conditioner','air conditioner = مكيف الهواء'),
+M('P83','Food produced entirely without chemicals is…',['organic','insured','respectful'],'organic = عضوي'),
+F('P83','Pollution is the ____ of many environmental problems.','source','source = مصدر')];
 
-    const N = t => `<div class="need"><strong>المطلوب في الاختبار:</strong> ${t}</div>`;
-    const words = rows => T([['الكلمة', 'الجواب (معناها)', 'بالعربي'], ...rows]);
-    const fill = rows => T([['الجملة', 'الجواب'], ...rows.map(([q, w, ar]) => [E(q), `<b><bdi>${w}</bdi></b><br>${ar}`])]);
+const P=(q,o,why)=>M('القطعة',q,o,why);
+const W=(q,a,alt)=>F('القطعة',q+' (اكتب إجابة قصيرة)',a,'نجاوب بنفس الفعل اللي بدأ به السؤال',[alt]);
+const models=[
+['Sara’s Job','Sara is a cybersecurity employee. Last week, a hacker tried to hijack the company’s system. Sara installed a new antivirus, and the files were protected. The suspect was found two days later by the police. Her manager sent her a thank-you email.',
+[P('What did Sara install?',['A new antivirus','A house alarm','An air conditioner'],'Sara installed a new antivirus'),P('Was the suspect found?',['Yes, he was.','No, he wasn’t.'],'The suspect was found'),W('Is Sara a police officer?','No, she isn’t.','No, she is not'),P('The files ____ protected.',['were','was','is'],'files جمع وماضي'),P('“Her manager sent her a thank-you email.” The indirect object is:',['her','a thank-you email','Her manager'],'IO = لمن أرسل؟')]],
+['The Missing Watch','Omar had an expensive watch, and it was insured. One night, it was stolen from his house. The case was puzzling until a neighbor showed the police a video. The watch was found in a trash can. After that, Omar had a new alarm installed.',
+[P('Where was the watch found?',['In a trash can','In a car','At school'],'was found in a trash can'),P('Was the watch insured?',['Yes, it was.','No, it wasn’t.'],'it was insured'),W('Was the case easy to understand at first?','No, it wasn’t.','No, it was not'),P('“puzzling” means:',['difficult to understand','very cheap','very polite'],'puzzling = محيّر'),P('“It was stolen from his house.” This sentence is:',['Passive','Active'],'was + V3')]],
+['A Green School','Our school started a new project last month. Students cooperate to keep the classrooms clean. They are respectful to each other, and they grow organic vegetables in a small garden. Many of them ride bikes because cars are a source of pollution. The principal gave them a prize.',
+[P('What do the students grow?',['Organic vegetables','Bananas','Flowers'],'they grow organic vegetables'),P('Do the students cooperate?',['Yes, they do.','No, they don’t.'],'Students cooperate'),W('Is the garden big?','No, it isn’t.','No, it is not'),P('“cooperate” means:',['to work together well','to refuse','to plan something secretly'],'cooperate = يتعاون'),P('“The principal gave them a prize.” The direct object is:',['a prize','them','The principal'],'DO = أعطى ماذا؟')]]];
 
-    // الملخص الكامل لمادة اللغة الإنجليزية
-    const summary = [
-      [
-        'الأفعال المساعدة — صفحة 8',
-        N('حدّد الفعل المساعد في الجملة.') +
-        '<p>الأفعال المساعدة هي <bdi>be, do, have</bdi> وتجي قبل الفعل الأساسي لتحديد زمن الجملة أو للنفي والسؤال.</p>' +
-        T([
-          ['الجملة', 'الجواب'],
-          [E('We <b>are</b> downloading an antivirus right now.'), '<b>are</b>'],
-          [E('<b>Did</b> you send her a message?'), '<b>Did</b>'],
-          [E('We <b>have</b> been online for a long time.'), '<b>have</b>']
-        ])
-      ],
-      [
-        'الكلمات — صفحة 21',
-        N('اختر معنى كل كلمة.') +
-        words([
-          ['decline', 'to refuse', 'يرفض'],
-          ['inmate', 'a prisoner', 'سجين'],
-          ['hijack', 'to take control of a moving vehicle by force', 'يختطف مركبة']
-        ])
-      ],
-      [
-        'المبني للمجهول — صفحة 22',
-        N('حوّل الجملة من <bdi>Active</bdi> (المعلوم) إلى <bdi>Passive</bdi> (المجهول).') +
-        T([
-          ['المصطلح', 'معناه'],
-          ['Active (المعلوم)', 'نعرف مين سوّى الفعل، ونبدأ بالفاعل.'],
-          ['Passive (المجهول)', 'نبدأ بالشي اللي وقع عليه الفعل.']
-        ]) +
-        '<p><b>القاعدة:</b></p>' +
-        E('object + be + V3 (+ by + subject)') +
-        '<ol><li>خذ المفعول به وحطه أول الجملة.</li><li>حط <bdi>be</bdi> حسب الزمن: ماضي <bdi>was / were</bdi>، مستقبل <bdi>will be</bdi>.</li><li>حط التصريف الثالث للفعل <bdi>(V3)</bdi>.</li><li>الفاعل آخر الجملة بعد <bdi>by</bdi>، وتقدر تحذفه إذا مو مهم.</li></ol>' +
-        passive.map((p, i) => T([['سؤال ' + (i + 1), ''], ['Active (المعلوم)', E(p[0])], ['Passive (الجواب)', E('<b>' + p[1] + '</b>')]])).join('')
-      ],
-      [
-        'بناء المفردات — صفحة 25',
-        N('أكمل الفراغ بالكلمة المناسبة.') +
-        fill([
-          ['That watch is valuable. You should have it ____ in case it’s ever stolen.', 'insured', 'مؤمّن عليه'],
-          ['The police are looking for the ____. He has dark hair and was wearing a green shirt.', 'suspect', 'مشتبه به'],
-          ['Alex had a new house alarm ____ to keep his home safe.', 'installed', 'مركّب']
-        ])
-      ],
-      [
-        'الكلمات — صفحة 55',
-        N('أكمل الفراغ بالكلمة المناسبة.') +
-        fill([
-          ['Two words that mean “to transmit to an audience by radio or television station” are to ____ and to ____.', 'air / broadcast', 'يبث'],
-          ['To plan something secretly is to ____.', 'plot', 'يخطط سراً'],
-          ['Something that is difficult to understand or solve is ____.', 'puzzling', 'محيّر']
-        ])
-      ],
-      [
-        'المفعول به — صفحة 56',
-        N('حدّد <bdi>DO</bdi> و <bdi>IO</bdi> في الجملة.') +
-        T([
-          ['النوع', 'السؤال اللي تسأله'],
-          ['DO (المباشر)', 'ماذا؟ أو مَن؟'],
-          ['IO (غير المباشر)', 'لِمَن؟']
-        ]) +
-        '<ul><li>مع <bdi>to / for</bdi>: يجي DO ثم IO.</li><li>بدونها: يجي IO ثم DO.</li></ul>' +
-        '<h4>جمل الكتاب</h4>' +
-        T([
-          ['الجملة', 'DO', 'IO'],
-          ['John wrote the poem.', 'the poem', 'لا يوجد'],
-          ['John likes his new teacher.', 'his new teacher', 'لا يوجد'],
-          ['John wrote the poem for his mother.', 'the poem', 'his mother'],
-          ['John read the poem to the audience.', 'the poem', 'the audience'],
-          ['She gave me the remote control.', 'the remote control', 'me'],
-          ['She gave it to me.', 'it', 'me']
-        ]) +
-        '<h4>جمل الدفتر</h4>' +
-        T([
-          ['الجملة', 'DO', 'IO'],
-          ['I read the book.', 'the book', 'لا يوجد'],
-          ['I read Ali’s book.', 'book', 'لا يوجد'],
-          ['I will send you an email.', 'an email', 'you']
-        ])
-      ],
-      [
-        'الكلمات — صفحة 69',
-        N('اختر معنى كل كلمة.') +
-        words([
-          ['income', 'money received or earned', 'الدخل'],
-          ['cooperate', 'to work together well', 'يتعاون'],
-          ['respectful', 'polite, showing consideration', 'محترم']
-        ])
-      ],
-      [
-        'ترتيب الجمل — صفحة 70',
-        N('رتّب الكلمات لتكوين جملة صحيحة.') +
-        T([
-          ['الكلمات', 'الجواب'],
-          [E('he / that / bring his résumé to the interview / he recommended'), E('<b>He recommended that he bring his résumé to the interview.</b>')],
-          [E('I / to tell me / want / you / about any problems you have'), E('<b>I want you to tell me about any problems you have.</b>')]
-        ])
-      ],
-      [
-        'الكلمات — صفحة 83',
-        N('أكمل الفراغ بالكلمة المناسبة.') +
-        fill([
-          ['It’s freezing in here. Why is the ____ set so high?', 'air conditioner', 'مكيف الهواء'],
-          ['____ food is produced entirely without chemicals.', 'Organic', 'عضوي'],
-          ['Pollution is the ____ of many environmental problems.', 'source', 'مصدر']
-        ])
-      ]
-    ];
+let model=0, sub=null, tab=0, quiz=[], order=[], picked={};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const norm=s=>s.toLowerCase().replace(/é/g,'e').replace(/[’']/g,'').replace(/[^a-z0-9$\u0600-\u06FF]+/g,' ').trim();
+const sets=models.map((m,i)=>[...m[2],...bank.filter((_,k)=>k%3==i)]);
+const passage=()=>`<div class="en"><h3>${models[model][0]}</h3><p>${models[model][1]}</p></div>`;
+const topics='Essay: اكتب عن موضوع واحد فقط (5 جمل أو أكثر): بعد 10 سنين، أو وظيفة أحلامك <bdi>(Dream job)</bdi>';
+const sample=E('Ten years have passed, and now I am a cybersecurity employee. I work at Aramco. I protect the company’s computers from hackers. I like my job because it is interesting. My family is proud of me.');
+const paper=(title,list)=>`<article class="paper"><h2>${title}</h2>${list.map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join('')}<div class="copy">${COPY}</div></article>`;
 
-    // مولدات أسئلة بنك الاختبار (m: اختيار، f: فراغ، o: DO/IO، r: ترتيب)
-    const M = (p, q, o, why) => ({ t: 'm', p, q, o, a: o[0], why });
-    const F = (p, q, a, why, alt = []) => ({ t: 'f', p, q, a, why, alt });
-    const O = (q, d, i, opts, why) => ({ t: 'o', p: 'P56', q, a: [d, i], opts, why });
-    const R = (q, w, a, why) => ({ t: 'r', p: 'P70', q, w, a, why });
+function pdf(kind){
+ let h='';
+ if(kind=='t'||kind=='all')h+=paper('تحديد اللغة الإنجليزية',[['المقرر',T(study)]]);
+ if(kind=='s'||kind=='all')h+=paper('ملخص اللغة الإنجليزية',summary);
+ if(kind[0]=='q'){const sol=kind=='qs';
+  h=paper(`نموذج ${model+1}${sol?' — مع الحل':''}`,[['القطعة',passage()],['الأسئلة',sets[model].map((q,i)=>{
+   let b='';
+   if(q.t=='m')b=E(q.o.map(o=>sol&&o==q.a?`<b>● ${o}</b>`:`○ ${o}`).join('<br>'));
+   if(q.t=='f')b=E(sol?`<b>${q.a}</b>`:'______________________________');
+   if(q.t=='o')b=E(sol?`<b>DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi></b>`:'DO: ______________ IO: ______________');
+   if(q.t=='r')b=E(q.w.join(' / ')+'<br>'+(sol?`<b>${q.a}</b>`:'______________________________'));
+   return `<div class="pq"><b>${i+1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q)?'':'class="en"'}>${q.q}</div>${b}</div>`}).join('')],
+   ['التعبير','<p>'+topics+'</p>'+(sol?'<p><b>مثال:</b></p>'+sample:'<div class="line"></div>'.repeat(8))]])}
+ $('#print').innerHTML=h;document.body.classList.add('printing');print()}
+onafterprint=()=>document.body.classList.remove('printing');
 
-    const bank = [
-      F('P8', 'We ____ downloading an antivirus right now.', 'are', 'مع الفاعل We والفعل المستمر الآن نستخدم are'),
-      M('P8', '____ you send her a message?', ['Did', 'Are', 'Have'], 'سؤال في الماضي والفعل send بصيغته الأساسية'),
-      M('P8', 'We ____ been online for a long time.', ['have', 'are', 'did'], 'have + been للمضارع التام'),
-      M('P21', 'What does “decline” mean?', ['to refuse', 'a prisoner', 'to accept'], 'decline = يرفض'),
-      F('P21', 'A prisoner is called an ____.', 'inmate', 'inmate = سجين'),
-      M('P21', 'To “hijack” means to…', ['take control of a moving vehicle by force', 'work together well', 'plan something secretly'], 'hijack = اختطاف مركبة'),
-      F('P22', 'حوّل للمجهول: <bdi dir="ltr">' + passive[0][0] + '</bdi>', passive[0][1], 'الماضي البسيط: was + V3', ['The criminal was chased and caught by a 92 year old grandmother']),
-      F('P22', 'حوّل للمجهول: <bdi dir="ltr">' + passive[4][0] + '</bdi>', 'He will be fined for littering the sidewalk by the police.', 'المستقبل: will be + V3', ['He will be fined for littering the sidewalk']),
-      M('P22', passive[1][0] + ' → Passive:', [passive[1][1], '54 money boxes was discovered in the suspect’s home.', '54 money boxes discovered the police.'], 'الجمع يأخذ were + V3'),
-      M('P22', passive[2][0] + ' → Passive:', [passive[2][1], 'The suspect found hiding in a trash can.', 'The suspect is found hide in a trash can.'], 'was + found'),
-      M('P22', passive[3][0] + ' → Passive:', [passive[3][1], 'The jury was found guilty by the suspect.', 'The suspect were found guilty.'], 'المفعول به the suspect مفرد: was found'),
-      F('P25', 'You should have your valuable watch ____ in case it’s stolen.', 'insured', 'insured = مؤمّن عليه'),
-      M('P25', 'The police are looking for the ____. He has dark hair.', ['suspect', 'source', 'income'], 'suspect = مشتبه به'),
-      F('P25', 'Alex had a new house alarm ____ to keep his home safe.', 'installed', 'installed = مُركّب'),
-      F('P55', 'To ____ or to air means to transmit by radio or television.', 'broadcast', 'broadcast = يبث'),
-      M('P55', 'To plan something secretly is to…', ['plot', 'air', 'decline'], 'plot = يخطط سراً'),
-      F('P55', 'Something difficult to understand or solve is ____.', 'puzzling', 'puzzling = محيّر'),
-      O('John wrote the poem for his mother.', 'the poem', 'his mother', ['John', 'the poem', 'his mother', 'لا يوجد'], 'القصيدة هي المكتوبة (DO) ولأجل أمه (IO)'),
-      O('She gave me the remote control.', 'the remote control', 'me', ['She', 'me', 'the remote control', 'لا يوجد'], 'أعطت ماذا؟ الريموت. لمن؟ لي'),
-      O('I read Ali’s book.', 'book', 'لا يوجد', ['I', 'read', 'Ali’s', 'book', 'Ali’s book', 'لا يوجد'], 'الفعل read وقع على الكتاب (book) فقط، أما Ali’s فهي للملكية وليست مفعولاً به.'),
-      M('P69', 'income means:', ['money received or earned', 'polite, showing consideration', 'to work together well'], 'income = الدخل'),
-      F('P69', 'To work together well is to ____.', 'cooperate', 'cooperate = يتعاون'),
-      M('P69', 'A polite person who shows consideration is…', ['respectful', 'puzzling', 'organic'], 'respectful = محترم'),
-      R('رتّب الجملة (1)', ['he', 'that', 'bring his résumé to the interview', 'He recommended'], 'He recommended that he bring his résumé to the interview.', 'recommend that + فاعل + الفعل المجرد'),
-      R('رتّب الجملة (2)', ['about any problems you have', 'to tell me', 'I', 'you', 'want'], 'I want you to tell me about any problems you have.', 'want + شخص + to + فعل'),
-      F('P83', 'It’s freezing! Why is the ____ set so high?', 'air conditioner', 'air conditioner = مكيف الهواء'),
-      M('P83', 'Food produced entirely without chemicals is…', ['organic', 'insured', 'respectful'], 'organic = عضوي'),
-      F('P83', 'Pollution is the ____ of many environmental problems.', 'source', 'source = مصدر')
-    ];
-
-    // قطع الفهم للنماذج الثلاثة
-    const P = (q, o, why) => M('القطعة', q, o, why);
-    const W = (q, a, alt) => F('القطعة', q + ' (اكتب إجابة قصيرة)', a, 'نجاوب بنفس الفعل اللي بدأ به السؤال', [alt]);
-
-    const models = [
-      [
-        'Sara’s Job',
-        'Sara is a cybersecurity employee. Last week, a hacker tried to hijack the company’s system. Sara installed a new antivirus, and the files were protected. The suspect was found two days later by the police. Her manager sent her a thank-you email.',
-        [
-          P('What did Sara install?', ['A new antivirus', 'A house alarm', 'An air conditioner'], 'Sara installed a new antivirus'),
-          P('Was the suspect found?', ['Yes, he was.', 'No, he wasn’t.'], 'The suspect was found'),
-          W('Is Sara a police officer?', 'No, she isn’t.', 'No, she is not'),
-          P('The files ____ protected.', ['were', 'was', 'is'], 'files جمع وماضي'),
-          P('“Her manager sent her a thank-you email.” The indirect object is:', ['her', 'a thank-you email', 'Her manager'], 'IO = لمن أرسل؟')
-        ]
-      ],
-      [
-        'The Missing Watch',
-        'Omar had an expensive watch, and it was insured. One night, it was stolen from his house. The case was puzzling until a neighbor showed the police a video. The watch was found in a trash can. After that, Omar had a new alarm installed.',
-        [
-          P('Where was the watch found?', ['In a trash can', 'In a car', 'At school'], 'was found in a trash can'),
-          P('Was the watch insured?', ['Yes, it was.', 'No, it wasn’t.'], 'it was insured'),
-          W('Was the case easy to understand at first?', 'No, it wasn’t.', 'No, it was not'),
-          P('“puzzling” means:', ['difficult to understand', 'very cheap', 'very polite'], 'puzzling = محيّر'),
-          P('“It was stolen from his house.” This sentence is:', ['Passive', 'Active'], 'was + V3')
-        ]
-      ],
-      [
-        'A Green School',
-        'Our school started a new project last month. Students cooperate to keep the classrooms clean. They are respectful to each other, and they grow organic vegetables in a small garden. Many of them ride bikes because cars are a source of pollution. The principal gave them a prize.',
-        [
-          P('What do the students grow?', ['Organic vegetables', 'Bananas', 'Flowers'], 'they grow organic vegetables'),
-          P('Do the students cooperate?', ['Yes, they do.', 'No, they don’t.'], 'Students cooperate'),
-          W('Is the garden big?', 'No, it isn’t.', 'No, it is not'),
-          P('“cooperate” means:', ['to work together well', 'to refuse', 'to plan something secretly'], 'cooperate = يتعاون'),
-          P('“The principal gave them a prize.” The direct object is:', ['a prize', 'them', 'The principal'], 'DO = أعطى ماذا؟')
-        ]
-      ]
-    ];
-
-    let model = 0, sub = null, tab = 0, quiz = [], order = [], picked = {};
-    const RIGHTS = '© حقوق رائد الأبوعلي 202';
-    const shuffle = a => [...a].sort(() => Math.random() - 0.5);
-    const norm = s => String(s || '').toLowerCase().replace(/é/g, 'e').replace(/[’']/g, '').replace(/[^a-z0-9$\u0600-\u06FF]+/g, ' ').trim();
-    const sets = models.map((m) => [...m[2], ...shuffle(bank)]);
-    const passage = (idx = model) => `<div class="en"><h3>${models[idx][0]}</h3><p>${models[idx][1]}</p></div>`;
-    const topics = 'Essay: اكتب عن موضوع واحد فقط (5 جمل أو أكثر): بعد 10 سنين، أو وظيفة أحلامك <bdi>(Dream job)</bdi>';
-    const sample = E('Ten years have passed, and now I am a cybersecurity employee. I work at Aramco. I protect the company’s computers from hackers. I like my job because it is interesting. My family is proud of me.');
-    const paper = (title, list, pageBreak = false) => `<article class="paper"${pageBreak ? ' style="break-after:page;page-break-after:always;"' : ''}><h2>${title}</h2>${list.map(([h, b]) => `<section><h3>${h}</h3>${b}</section>`).join('')}<footer class="paper-rights">${RIGHTS}</footer></article>`;
-
-    // بناء ورقة PDF لنموذج واحد
-    function buildModelPaper(idx, sol, pageBreak = false) {
-      return paper(`نموذج ${idx + 1} (${sets[idx].length} سؤالاً)${sol ? ' — مع الحل' : ''}`, [
-        ['القطعة', passage(idx)],
-        ['الأسئلة', sets[idx].map((q, i) => {
-          let b = '';
-          if (q.t === 'm') b = E(q.o.map(o => sol && o === q.a ? `<b>● ${o}</b>` : `○ ${o}`).join('<br>'));
-          if (q.t === 'f') b = E(sol ? `<b>${q.a}</b>` : '______________________________');
-          if (q.t === 'o') b = E(sol ? `<b>DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi></b>` : 'DO: ______________ IO: ______________');
-          if (q.t === 'r') b = E(q.w.join(' / ') + '<br>' + (sol ? `<b>${q.a}</b>` : '______________________________'));
-          return `<div class="pq"><b>${i + 1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q) ? '' : 'class="en"'}>${q.q}</div>${b}</div>`;
-        }).join('')],
-        ['التعبير', '<p>' + topics + '</p>' + (sol ? '<p><b>مثال:</b></p>' + sample : '<div class="line"></div>'.repeat(8))]
-      ], pageBreak);
-    }
-
-    // طباعة PDF معزولة
-    function pdf(kind) {
-      let h = '';
-      if (kind === 't' || kind === 'all') h += paper('تحديد اللغة الإنجليزية', [['المقرر', T(study)]], kind === 'all');
-      if (kind === 's' || kind === 'all') h += paper('ملخص اللغة الإنجليزية', summary);
-      if (kind === 'qb' || kind === 'qs') {
-        h = buildModelPaper(model, kind === 'qs', false);
-      }
-      if (kind === 'qallb' || kind === 'qalls') {
-        const sol = kind === 'qalls';
-        h = models.map((_, i) => buildModelPaper(i, sol, i < models.length - 1)).join('');
-      }
-      $('#print').innerHTML = h;
-      document.body.classList.add('printing');
-      window.print();
-    }
-
-    window.onafterprint = () => document.body.classList.remove('printing');
-
-    // الصفحة الرئيسية (Dashboard)
-    function home() {
-      sub = null;
-      app.innerHTML = `
-        <h1>منصة المذاكرة للاختبارات النهائية</h1>
-        <div style="color:var(--mu);">اختر المادة للبدء</div>
-        <div class="grid">
-          ${subjects.map((s, i) => `
-            <button style="--c:${s[2]}" onclick="openSub(${i})">
-              <div><i>${s[1]}</i><b>${s[0]}</b></div>
-              <span>${i ? 'قالب جاهز للتعبئة' : 'التحديد والملخص والاختبار'}</span>
-            </button>
-          `).join('')}
-        </div>
-        <footer class="rights-footer">${RIGHTS}</footer>
-      `;
-      window.scrollTo(0, 0);
-    }
-
-    function openSub(i) {
-      sub = i;
-      tab = 0;
-      view();
-    }
-
-    function setTab(i) {
-      tab = i;
-      view();
-    }
-
-    // عرض صفحة المادة والتبويبات
-    function view() {
-      app.innerHTML = `
-        <div class="bar">
-          <button onclick="home()">المواد الدراسية</button>
-          ${!sub && tab < 2 ? `
-            <span>
-              <button class="main" onclick="pdf('${tab ? 's' : 't'}')">PDF ${tab ? 'الملخص' : 'التحديد'}</button>
-              <button onclick="pdf('all')">PDF التحديد والملخص</button>
-            </span>
-          ` : ''}
-        </div>
-        <h1>${subjects[sub][0]}</h1>
-        <div class="tabs">
-          ${['التحديد', 'الملخص', 'الاختبار التفاعلي'].map((n, i) => `<button class="${i === tab ? 'on' : ''}" onclick="setTab(${i})">${n}</button>`).join('')}
-        </div>
-        <div id="c"></div>
-      `;
-      const c = $('#c'), name = subjects[sub][0];
-      if (tab === 2 && !sub) return startQuiz();
-      if (sub) {
-        c.innerHTML = tab < 2
-          ? paper((tab ? 'ملخص ' : 'تحديد ') + name, [[tab ? 'الملخص' : 'التحديد', '<p>لم تتم إضافة المحتوى بعد.</p>']])
-          : '<div class="q">لم تتم إضافة أسئلة بعد.</div>';
-        return;
-      }
-      c.innerHTML = tab
-        ? paper('ملخص اللغة الإنجليزية', summary)
-        : paper('تحديد اللغة الإنجليزية', [['المقرر <bdi>English</bdi>', T(study)]]);
-    }
-
-    // تشغيل الاختبار التفاعلي
-    function startQuiz() {
-      picked = {};
-      quiz = sets[model];
-      order = quiz.map(q => q.t === 'm' ? shuffle(q.o) : q.t === 'r' ? shuffle(q.w) : null);
-
-      $('#c').innerHTML = `
-        <div class="tabs">
-          ${models.map((_, i) => `<button class="${i === model ? 'on' : ''}" onclick="model=${i};startQuiz()">نموذج ${i + 1} (${sets[i].length})</button>`).join('')}
-        </div>
-        <div class="bar">
-          <span>
-            <button onclick="pdf('qb')">PDF هذا النموذج بدون حل</button>
-            <button onclick="pdf('qs')">PDF هذا النموذج مع الحل</button>
-            <button class="main" onclick="pdf('qallb')">PDF جميع النماذج (1، 2، 3) بدون حل</button>
-            <button class="main" onclick="pdf('qalls')">PDF جميع النماذج (1، 2، 3) مع الحل</button>
-          </span>
-        </div>
-        <div class="q">${passage()}</div>
-        ${quiz.map((q, i) => {
-          let b = '';
-          if (q.t === 'm') b = order[i].map((o, j) => `<label class="en"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
-          if (q.t === 'f') b = `<input type="text" id="q${i}" autocomplete="off" spellcheck="false" placeholder="Type your answer">`;
-          if (q.t === 'o') {
-            const op = shuffle(q.opts);
-            b = ['DO', 'IO'].map((n, k) => `<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x => `<option value="${x}">${x}</option>`).join('')}</select></label>`).join('');
-          }
-          if (q.t === 'r') b = `<div style="color:var(--mu);font-size:0.9rem;">اضغط الأجزاء بالترتيب (اضغط المختار لإرجاعه)</div><div id="q${i}"></div>`;
-          return `<div class="q" id="box${i}"><b>${i + 1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q) ? 'dir="rtl"' : 'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`;
-        }).join('')}
-        <div class="q">
-          <b>التعبير</b>
-          <p>${topics}</p>
-          <textarea rows="7" dir="ltr" placeholder="Write here..."></textarea>
-          <div style="color:var(--mu);font-size:0.9rem;">التعبير لا يُصحح تلقائياً.</div>
-        </div>
-        <div id="score" role="status"></div>
-        <button class="main" onclick="check()">تحقق من الإجابات</button>
-        <button onclick="openResetModal()">إعادة الاختبار</button>
-        <footer class="rights-footer">${RIGHTS}</footer>
-      `;
-
-      quiz.forEach((q, i) => {
-        if (q.t === 'r') {
-          picked[i] = [];
-          chips(i);
-        }
-      });
-    }
-
-    function chips(i) {
-      const p = picked[i];
-      $('#q' + i).innerHTML = `
-        <div class="chips" style="border-bottom:1px solid var(--line)">
-          ${p.map((k, n) => `<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}
-        </div>
-        <div class="chips">
-          ${order[i].map((w, k) => p.includes(k) ? '' : `<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    function check() {
-      let s = 0;
-      quiz.forEach((q, i) => {
-        let ok = false;
-        if (q.t === 'm') {
-          const r = $(`[name=q${i}]:checked`);
-          ok = Boolean(r && order[i][r.value] === q.a);
-        }
-        if (q.t === 'f') {
-          ok = [q.a, ...q.alt].some(a => norm(a) === norm($('#q' + i).value));
-        }
-        if (q.t === 'o') {
-          ok = q.a.every((a, k) => norm($(`#q${i}_${k}`).value) === norm(a));
-        }
-        if (q.t === 'r') {
-          ok = norm(picked[i].map(k => order[i][k]).join(' ')) === norm(q.a);
-        }
-        s += ok ? 1 : 0;
-        const box = $('#box' + i), f = box.querySelector('.fb');
-        box.className = 'q ' + (ok ? 'ok' : 'no');
-        f.hidden = ok;
-        f.innerHTML = ok ? '' : `الإجابة الصحيحة:<div class="en">${q.t === 'o' ? `DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>` : q.a}</div>الشرح: ${q.why}`;
-      });
-      $('#score').textContent = `نتيجتك: ${s} من ${quiz.length}`;
-      $('#score').scrollIntoView({ block: 'center' });
-    }
-
-    function openResetModal() {
-      $('#confirmModal').classList.add('show');
-    }
-
-    function confirmReset(yes) {
-      $('#confirmModal').classList.remove('show');
-      if (yes) {
-        startQuiz();
-        window.scrollTo(0, 0);
-      }
-    }
-
-    home();
-  </script>
+function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i?'قالب جاهز للتعبئة':'التحديد والملخص والاختبار'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
+function openSub(i){sub=i;tab=0;view()}
+function setTab(i){tab=i;view()}
+function view(){
+ app.innerHTML=`<div class="bar"><button onclick="home()">المواد الدراسية</button>${!sub&&tab<2?`<span><button class="main" onclick="pdf('${tab?'s':'t'}')">PDF ${tab?'الملخص':'التحديد'}</button> <button onclick="pdf('all')">PDF التحديد والملخص</button></span>`:''}</div><h1>${subjects[sub][0]}</h1><div class="tabs">${['التحديد','الملخص','الاختبار التفاعلي'].map((n,i)=>`<button class="${i==tab?'on':''}" onclick="setTab(${i})">${n}</button>`).join('')}</div><div id="c"></div><div class="copy">${COPY}</div>`;
+ const c=$('#c'),name=subjects[sub][0];
+ if(tab==2&&!sub)return startQuiz();
+ if(sub){c.innerHTML=tab<2?paper((tab?'ملخص ':'تحديد ')+name,[[tab?'الملخص':'التحديد','<p>لم تتم إضافة المحتوى بعد.</p>']]):'<div class="q">لم تتم إضافة أسئلة بعد.</div>';return}
+ c.innerHTML=tab?paper('ملخص اللغة الإنجليزية',summary):paper('تحديد اللغة الإنجليزية',[['المقرر <bdi>English</bdi>',T(study)]]);
+}
+function startQuiz(){
+ picked={};quiz=sets[model];order=quiz.map(q=>q.t=='m'?shuffle(q.o):q.t=='r'?shuffle(q.w):null);
+ $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1}</button>`).join('')}</div><div class="bar"><button onclick="pdf('qb')">PDF بدون حل</button><button onclick="pdf('qs')">PDF مع الحل</button></div><div class="q">${passage()}</div>`+quiz.map((q,i)=>{let b='';
+  if(q.t=='m')b=order[i].map((o,j)=>`<label class="en"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
+  if(q.t=='f')b=`<input id="q${i}" autocomplete="off" spellcheck="false" placeholder="Type your answer">`;
+  if(q.t=='o'){const op=shuffle(['the poem','his mother','the remote control','me','book','Ali’s book','her','a thank-you email','a prize','them','لا يوجد']);b=['DO','IO'].map((n,k)=>`<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}
+  if(q.t=='r')b=`<div>اضغط الأجزاء بالترتيب (اضغط المختار لإرجاعه)</div><div id="q${i}"></div>`;
+  return `<div class="q" id="box${i}"><b>${i+1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q)?'dir="rtl"':'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+`<div class="q"><b>التعبير</b><p>${topics}</p><textarea rows="8" dir="ltr" placeholder="Write here..."></textarea><div>التعبير ما يتصحح تلقائياً.</div></div><div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين إجابات هذا النموذج؟')){startQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
+ quiz.forEach((q,i)=>{if(q.t=='r'){picked[i]=[];chips(i)}});
+}
+function chips(i){const p=picked[i];$('#q'+i).innerHTML=`<div class="chips" style="border-bottom:1px solid var(--line)">${p.map((k,n)=>`<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}</div><div class="chips">${order[i].map((w,k)=>p.includes(k)?'':`<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}</div>`}
+function check(){let s=0;
+ quiz.forEach((q,i)=>{let ok;
+  if(q.t=='m'){const r=$(`[name=q${i}]:checked`);ok=r&&order[i][r.value]==q.a}
+  if(q.t=='f')ok=[q.a,...q.alt].some(a=>norm(a)==norm($('#q'+i).value));
+  if(q.t=='o')ok=q.a.every((a,k)=>norm($(`#q${i}_${k}`).value)==norm(a));
+  if(q.t=='r')ok=norm(picked[i].map(k=>order[i][k]).join(' '))==norm(q.a);
+  s+=ok?1:0;const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
+  f.innerHTML=ok?'':`الإجابة الصحيحة:<div class="en">${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>الشرح: ${q.why}`});
+ $('#score').textContent=`نتيجتك: ${s} من ${quiz.length}`;$('#score').scrollIntoView({block:'center'})}
+home();
+</script>
 </body>
 </html>
