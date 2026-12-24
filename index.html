@@ -26,16 +26,14 @@ button.on,button.main{background:var(--hi);color:#141b26;border-color:var(--hi);
 .paper section{margin-bottom:26px}
 .paper h3{background:#e8f0fb;color:#1d3a66;border-inline-start:6px solid #3b78c4;border-radius:8px;padding:6px 12px;font-size:1.1rem}
 .need{background:#fff6da;border-radius:8px;padding:8px 12px;margin:8px 0}
-.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
-table{width:100%;border-collapse:collapse;margin:0;min-width:460px}
+table{width:100%;border-collapse:collapse;margin:8px 0}
 td,th{border:1px solid #cdd8ea;padding:7px 10px;vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
-th{background:#f0f5fc;color:#1d3a66;white-space:nowrap}
-.words-tbl th:first-child,.words-tbl td:first-child{width:130px;min-width:130px;white-space:nowrap;direction:ltr;text-align:left;unicode-bidi:isolate}
+th{background:#f0f5fc;color:#1d3a66}
+.words-tbl th:first-child,.words-tbl td:first-child{width:140px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .paper b{color:#0f766e}
 .en{direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:normal;word-break:normal}
 p.en,div.en{margin:6px 0}
 .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.q.sticky-passage{position:sticky;top:8px;z-index:10;box-shadow:0 6px 20px #0006}
 .q input,.q select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
 .q input{width:100%;direction:ltr}
 .q label{display:block;cursor:pointer;margin:4px 0}
@@ -52,9 +50,16 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 @media (max-width:600px){
   body{font-size:16px}
   .paper{padding:14px 10px}
-  td,th{padding:6px 8px;font-size:.92rem}
   .tabs{flex-wrap:wrap}
   .tabs button{min-width:100px}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  tr{border:1px solid #cdd8ea;border-radius:8px;margin-bottom:10px;background:#fff;overflow:hidden}
+  th{display:none}
+  td{border:0;border-bottom:1px solid #e2e8f2;padding:7px 10px}
+  td:last-child{border-bottom:0}
+  td[data-label]::before{content:attr(data-label) " : ";font-weight:800;color:#1d3a66;margin-inline-end:4px}
+  .words-tbl td:first-child{width:100%;font-weight:800;background:#f4f8fd}
+  .words-tbl td:first-child::before{content:none}
 }
 @media print{
   body{background:#fff}
@@ -63,8 +68,6 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
   main{padding:0;max-width:none}
   .bar,.tabs{display:none!important}
   .paper{box-shadow:none;padding:0;background:#fff;margin-bottom:20px}
-  .tbl-wrap{overflow:visible}
-  table{min-width:0}
   tr,h3{break-inside:avoid}
   h3{break-after:avoid}
   @page{
@@ -81,7 +84,15 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 const $=s=>document.querySelector(s), app=$('#app');
 const COPY='© حقوق رائد الأبوعلي 202';
 const E=t=>`<div class="en">${t}</div>`;
-const T=(rows,cls='')=>`<div class="tbl-wrap"><table class="${cls}">${rows.map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'}${/^[\x00-\u024F→’']+$/.test(c.replace(/<[^>]+>/g,''))?' class="en"':''}>${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table></div>`;
+const T=(rows,cls='')=>{
+ const head=rows[0]||[];
+ return `<table class="${cls}">${rows.map((r,i)=>`<tr>${r.map((c,j)=>{
+  const plain=c.replace(/<[^>]+>/g,'');
+  const isEn=/^[\x00-\u024F→’']+$/.test(plain);
+  const lbl=!i||!head[j]?'':` data-label="${head[j].replace(/"/g,'&quot;')}"`;
+  return `<${i?'td':'th'}${isEn?' class="en"':''}${lbl}>${c}</${i?'td':'th'}>`;
+ }).join('')}</tr>`).join('')}</table>`;
+};
 const subjects=[['اللغة الإنجليزية','Aa','#6fb3ff'],['الرياضيات','∑','#f2c14e'],['الفيزياء','⚛','#c79bff'],['الكيمياء','⚗','#4fd1a5'],['الأحياء','🧬','#a3d65c'],['اللغة العربية','ض','#ff8f7a']];
 
 const study=[['الصفحة','الموضوع','المطلوب'],
@@ -224,7 +235,7 @@ function view(){
 function startQuiz(){
  picked={};quiz=sets[model];order=quiz.map(q=>q.t=='m'?shuffle(q.o):q.t=='r'?shuffle(q.w):null);
  const pCount=models[model][2].length;
- $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1} (${m[0]})</button>`).join('')}</div><div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button onclick="pdf('qs')">PDF مع الحل</button></span><span><button class="main" onclick="pdf('all_qb')">PDF جميع النماذج (بدون حل)</button> <button onclick="pdf('all_qs')">PDF جميع النماذج (مع الحل)</button></span></div><div class="q sticky-passage">${passage()}</div>`+quiz.map((q,i)=>{let b='';
+ $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1} (${m[0]})</button>`).join('')}</div><div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button onclick="pdf('qs')">PDF مع الحل</button></span><span><button class="main" onclick="pdf('all_qb')">PDF جميع النماذج (بدون حل)</button> <button onclick="pdf('all_qs')">PDF جميع النماذج (مع الحل)</button></span></div><div class="q">${passage()}</div>`+quiz.map((q,i)=>{let b='';
   if(q.t=='m')b=order[i].map((o,j)=>`<label class="en"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
   if(q.t=='f')b=`<input id="q${i}" autocomplete="off" spellcheck="false" placeholder="Type your answer">`;
   if(q.t=='o'){const op=q.opts;b=['DO','IO'].map((n,k)=>`<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}
