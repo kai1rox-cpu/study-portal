@@ -35,6 +35,7 @@ th{background:#f0f5fc;color:#1d3a66;white-space:nowrap}
 .en{direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:normal;word-break:normal}
 p.en,div.en{margin:6px 0}
 .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.q.sticky-passage{position:sticky;top:8px;z-index:10;box-shadow:0 6px 20px #0006}
 .q input,.q select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
 .q input{width:100%;direction:ltr}
 .q label{display:block;cursor:pointer;margin:4px 0}
@@ -45,7 +46,9 @@ p.en,div.en{margin:6px 0}
 textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px}
 .copy{margin-top:22px;text-align:center;color:var(--mu);font-size:.9rem}
 .paper .copy{color:#4b5e7a;border-top:1px solid #cdd8ea;padding-top:10px;margin-top:24px}
-#print{display:none}.pq{margin-bottom:12px;break-inside:avoid}.line{border-bottom:1px solid #9fb0cc;height:34px}
+#print{display:none}.pq{margin-bottom:12px;break-inside:avoid}.line{border-bottom:1px solid #9fb0cc;height:34px}.page-break{break-before:page;page-break-before:always}
+.print-passage-box{border:1px solid #cdd8ea;background:#f4f8fd;border-radius:8px;padding:10px 12px;margin-bottom:14px;break-inside:avoid}
+.sec-head{margin:18px 0 10px;padding:6px 12px;border-radius:8px;background:#111824;border-inline-start:4px solid var(--hi);font-weight:800;color:var(--hi)}
 @media (max-width:600px){
   body{font-size:16px}
   .paper{padding:14px 10px}
@@ -53,7 +56,22 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
   .tabs{flex-wrap:wrap}
   .tabs button{min-width:100px}
 }
-@media print{body{background:#fff}body.printing #app{display:none}body.printing #print{display:block}main{padding:0;max-width:none}.bar,.tabs{display:none!important}.paper{box-shadow:none;padding:0;background:#fff;margin-bottom:20px}.tbl-wrap{overflow:visible}table{min-width:0}tr,h3{break-inside:avoid}h3{break-after:avoid}@page{margin:14mm}}
+@media print{
+  body{background:#fff}
+  body.printing #app{display:none}
+  body.printing #print{display:block}
+  main{padding:0;max-width:none}
+  .bar,.tabs{display:none!important}
+  .paper{box-shadow:none;padding:0;background:#fff;margin-bottom:20px}
+  .tbl-wrap{overflow:visible}
+  table{min-width:0}
+  tr,h3{break-inside:avoid}
+  h3{break-after:avoid}
+  @page{
+    margin:16mm 14mm 18mm 14mm;
+    @bottom-center{content:"© حقوق رائد الأبوعلي 202";font-family:"Tajawal",Tahoma,sans-serif;font-size:10pt;color:#4b5e7a}
+  }
+}
 </style>
 </head>
 <body>
@@ -110,7 +128,7 @@ passive.map((p,i)=>T([['سؤال '+(i+1),''],['Active (المعلوم)',E(p[0])]
 
 const M=(p,q,o,why)=>({t:'m',p,q,o,a:o[0],why});
 const F=(p,q,a,why,alt=[])=>({t:'f',p,q,a,why,alt});
-const O=(q,d,i,why)=>({t:'o',p:'P56',q,a:[d,i],why});
+const O=(q,d,i,opts,why)=>({t:'o',p:'P56',q,a:[d,i],opts,why});
 const R=(q,w,a,why)=>({t:'r',p:'P70',q,w,a,why});
 const bank=[
 F('P8','We ____ downloading an antivirus right now.','are','مع الفاعل We والفعل المستمر الآن نستخدم are'),
@@ -130,9 +148,9 @@ F('P25','Alex had a new house alarm ____ to keep his home safe.','installed','in
 F('P55','To ____ or to air means to transmit by radio or television.','broadcast','broadcast = يبث'),
 M('P55','To plan something secretly is to…',['plot','air','decline'],'plot = يخطط سراً'),
 F('P55','Something difficult to understand or solve is ____.','puzzling','puzzling = محيّر'),
-O('John wrote the poem for his mother.','the poem','his mother','القصيدة هي المكتوبة (DO) ولأجل أمه (IO)'),
-O('She gave me the remote control.','the remote control','me','أعطت ماذا؟ الريموت. لمن؟ لي'),
-O('I read Ali’s book.','book','لا يوجد','المفعول به المباشر هو book فقط'),
+O('John wrote the poem for his mother.','the poem','his mother',['John','the poem','his mother','لا يوجد'],'القصيدة هي المكتوبة (DO) ولأجل أمه (IO)'),
+O('She gave me the remote control.','the remote control','me',['She','me','the remote control','لا يوجد'],'أعطت ماذا؟ الريموت. لمن؟ لي'),
+O('I read Ali’s book.','book','لا يوجد',['I','book','Ali’s book','لا يوجد'],'المفعول به المباشر هو book فقط'),
 M('P69','income means:',['money received or earned','polite, showing consideration','to work together well'],'income = الدخل'),
 F('P69','To work together well is to ____.','cooperate','cooperate = يتعاون'),
 M('P69','A polite person who shows consideration is…',['respectful','puzzling','organic'],'respectful = محترم'),
@@ -142,8 +160,8 @@ F('P83','It’s freezing! Why is the ____ set so high?','air conditioner','air c
 M('P83','Food produced entirely without chemicals is…',['organic','insured','respectful'],'organic = عضوي'),
 F('P83','Pollution is the ____ of many environmental problems.','source','source = مصدر')];
 
-const P=(q,o,why)=>M('القطعة',q,o,why);
-const W=(q,a,alt)=>F('القطعة',q+' (اكتب إجابة قصيرة)',a,'نجاوب بنفس الفعل اللي بدأ به السؤال',[alt]);
+const P=(q,o,why)=>({t:'m',p:'القطعة',q,o,a:o[0],why});
+const W=(q,a,alt)=>({t:'f',p:'القطعة',q:q+' (اكتب إجابة قصيرة)',a,why:'نجاوب بنفس الفعل اللي بدأ به السؤال',alt:[alt]});
 const models=[
 ['Sara’s Job','Sara is a cybersecurity employee. Last week, a hacker tried to hijack the company’s system. Sara installed a new antivirus, and the files were protected. The suspect was found two days later by the police. Her manager sent her a thank-you email.',
 [P('What did Sara install?',['A new antivirus','A house alarm','An air conditioner'],'Sara installed a new antivirus'),P('Was the suspect found?',['Yes, he was.','No, he wasn’t.'],'The suspect was found'),W('Is Sara a police officer?','No, she isn’t.','No, she is not'),P('The files ____ protected.',['were','was','is'],'files جمع وماضي'),P('“Her manager sent her a thank-you email.” The indirect object is:',['her','a thank-you email','Her manager'],'IO = لمن أرسل؟')]],
@@ -155,26 +173,42 @@ const models=[
 let model=0, sub=null, tab=0, quiz=[], order=[], picked={};
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 const norm=s=>s.toLowerCase().replace(/é/g,'e').replace(/[’']/g,'').replace(/[^a-z0-9$\u0600-\u06FF]+/g,' ').trim();
-const sets=models.map((m,i)=>[...m[2],...bank.filter((_,k)=>k%3==i)]);
-const passage=()=>`<div class="en"><h3>${models[model][0]}</h3><p>${models[model][1]}</p></div>`;
+const sets=models.map(m=>[...m[2],...bank]);
+const passageFor=idx=>`<div class="en"><h3>${models[idx][0]}</h3><p>${models[idx][1]}</p></div>`;
+const passage=()=>passageFor(model);
 const topics='Essay: اكتب عن موضوع واحد فقط (5 جمل أو أكثر): بعد 10 سنين، أو وظيفة أحلامك <bdi>(Dream job)</bdi>';
 const sample=E('Ten years have passed, and now I am a cybersecurity employee. I work at Aramco. I protect the company’s computers from hackers. I like my job because it is interesting. My family is proud of me.');
-const paper=(title,list)=>`<article class="paper"><h2>${title}</h2>${list.map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join('')}<div class="copy">${COPY}</div></article>`;
+const paper=(title,list,extraCls='')=>`<article class="paper ${extraCls}"><h2>${title}</h2>${list.map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join('')}<div class="copy">${COPY}</div></article>`;
 
-function pdf(kind){
- let h='';
- if(kind=='t'||kind=='all')h+=paper('تحديد اللغة الإنجليزية',[['المقرر',T(study)]]);
- if(kind=='s'||kind=='all')h+=paper('ملخص اللغة الإنجليزية',summary);
- if(kind[0]=='q'){const sol=kind=='qs';
-  h=paper(`نموذج ${model+1}${sol?' — مع الحل':''}`,[['القطعة',passage()],['الأسئلة',sets[model].map((q,i)=>{
+function buildQuizPaper(idx,sol){
+ const pCount=models[idx][2].length;
+ return paper(`نموذج ${idx+1} — ${models[idx][0]}${sol?' (مع الحل)':''}`,[
+  ['القطعة الخاصة بالنموذج',passageFor(idx)],
+  ['الأسئلة (القطعة + كامل الملخص)',sets[idx].map((q,i)=>{
    let b='';
    if(q.t=='m')b=E(q.o.map(o=>sol&&o==q.a?`<b>● ${o}</b>`:`○ ${o}`).join('<br>'));
    if(q.t=='f')b=E(sol?`<b>${q.a}</b>`:'______________________________');
    if(q.t=='o')b=E(sol?`<b>DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi></b>`:'DO: ______________ IO: ______________');
    if(q.t=='r')b=E(q.w.join(' / ')+'<br>'+(sol?`<b>${q.a}</b>`:'______________________________'));
-   return `<div class="pq"><b>${i+1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q)?'':'class="en"'}>${q.q}</div>${b}</div>`}).join('')],
-   ['التعبير','<p>'+topics+'</p>'+(sol?'<p><b>مثال:</b></p>'+sample:'<div class="line"></div>'.repeat(8))]])}
- $('#print').innerHTML=h;document.body.classList.add('printing');print()}
+   const hdr=i===0?'<div class="sec-head">أولاً: أسئلة القطعة</div>':i===pCount?'<div class="sec-head">ثانياً: أسئلة الملخص كاملة</div>':'';
+   const repeatPassage=i>0&&i%11===0?`<div class="print-passage-box">${passageFor(idx)}</div>`:'';
+   return `${hdr}${repeatPassage}<div class="pq"><b>${i+1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q)?'':'class="en"'}>${q.q}</div>${b}</div>`;
+  }).join('')],
+  ['التعبير','<p>'+topics+'</p>'+(sol?'<p><b>مثال:</b></p>'+sample:'<div class="line"></div>'.repeat(8))]
+ ],idx>0?'page-break':'');
+}
+
+function pdf(kind){
+ let h='';
+ if(kind=='t'||kind=='all')h+=paper('تحديد اللغة الإنجليزية',[['المقرر',T(study)]]);
+ if(kind=='s'||kind=='all')h+=paper('ملخص اللغة الإنجليزية',summary,kind=='all'?'page-break':'');
+ if(kind=='qb'||kind=='qs')h=buildQuizPaper(model,kind=='qs');
+ if(kind=='all_qb'||kind=='all_qs'){
+  const sol=kind=='all_qs';
+  h=models.map((_,idx)=>buildQuizPaper(idx,sol)).join('');
+ }
+ $('#print').innerHTML=h;document.body.classList.add('printing');print();
+}
 onafterprint=()=>document.body.classList.remove('printing');
 
 function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i?'قالب جاهز للتعبئة':'التحديد والملخص والاختبار'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
@@ -189,12 +223,14 @@ function view(){
 }
 function startQuiz(){
  picked={};quiz=sets[model];order=quiz.map(q=>q.t=='m'?shuffle(q.o):q.t=='r'?shuffle(q.w):null);
- $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1}</button>`).join('')}</div><div class="bar"><button onclick="pdf('qb')">PDF بدون حل</button><button onclick="pdf('qs')">PDF مع الحل</button></div><div class="q">${passage()}</div>`+quiz.map((q,i)=>{let b='';
+ const pCount=models[model][2].length;
+ $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1} (${m[0]})</button>`).join('')}</div><div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button onclick="pdf('qs')">PDF مع الحل</button></span><span><button class="main" onclick="pdf('all_qb')">PDF جميع النماذج (بدون حل)</button> <button onclick="pdf('all_qs')">PDF جميع النماذج (مع الحل)</button></span></div><div class="q sticky-passage">${passage()}</div>`+quiz.map((q,i)=>{let b='';
   if(q.t=='m')b=order[i].map((o,j)=>`<label class="en"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
   if(q.t=='f')b=`<input id="q${i}" autocomplete="off" spellcheck="false" placeholder="Type your answer">`;
-  if(q.t=='o'){const op=shuffle(['the poem','his mother','the remote control','me','book','Ali’s book','her','a thank-you email','a prize','them','لا يوجد']);b=['DO','IO'].map((n,k)=>`<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}
+  if(q.t=='o'){const op=q.opts;b=['DO','IO'].map((n,k)=>`<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}
   if(q.t=='r')b=`<div>اضغط الأجزاء بالترتيب (اضغط المختار لإرجاعه)</div><div id="q${i}"></div>`;
-  return `<div class="q" id="box${i}"><b>${i+1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q)?'dir="rtl"':'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+`<div class="q"><b>التعبير</b><p>${topics}</p><textarea rows="8" dir="ltr" placeholder="Write here..."></textarea><div>التعبير ما يتصحح تلقائياً.</div></div><div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين إجابات هذا النموذج؟')){startQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
+  const hdr=i===0?'<div class="sec-head">أولاً: أسئلة القطعة (1–5)</div>':i===pCount?'<div class="sec-head">ثانياً: أسئلة الملخص كاملة (6–33)</div>':'';
+  return `${hdr}<div class="q" id="box${i}"><b>${i+1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q)?'dir="rtl"':'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+`<div class="q"><b>التعبير</b><p>${topics}</p><textarea rows="8" dir="ltr" placeholder="Write here..."></textarea><div>التعبير ما يتصحح تلقائياً.</div></div><div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين إجابات هذا النموذج؟')){startQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
  quiz.forEach((q,i)=>{if(q.t=='r'){picked[i]=[];chips(i)}});
 }
 function chips(i){const p=picked[i];$('#q'+i).innerHTML=`<div class="chips" style="border-bottom:1px solid var(--line)">${p.map((k,n)=>`<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}</div><div class="chips">${order[i].map((w,k)=>p.includes(k)?'':`<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}</div>`}
