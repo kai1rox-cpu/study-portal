@@ -44,9 +44,11 @@ p.en,div.en{margin:6px 0}
 textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px}
 .copy{margin-top:22px;text-align:center;color:var(--mu);font-size:.9rem}
 .paper .copy{color:#4b5e7a;border-top:1px solid #cdd8ea;padding-top:10px;margin-top:24px}
-#print{display:none}.pq{margin-bottom:12px;break-inside:avoid}.line{border-bottom:1px solid #9fb0cc;height:34px}.page-break{break-before:page;page-break-before:always}
-.print-passage-box{border:1px solid #cdd8ea;background:#f4f8fd;border-radius:8px;padding:10px 12px;margin-bottom:14px;break-inside:avoid}
+#print{display:none}.pq{margin-bottom:12px;break-inside:avoid;border-bottom:1px solid #e2e8f2;padding-bottom:8px}.line{border-bottom:1px solid #444;height:32px}.page-break{break-before:page;page-break-before:always}
 .sec-head{margin:18px 0 10px;padding:6px 12px;border-radius:8px;background:#111824;border-inline-start:4px solid var(--hi);font-weight:800;color:var(--hi)}
+.ans-box{margin-top:6px;padding:5px 10px;border:1.5px solid #000;border-radius:6px;background:#f0f0f0;color:#000;font-weight:800;display:inline-block}
+.opt-line{padding:3px 6px;margin:2px 0;border-radius:4px}
+.opt-correct{border:1.5px solid #000;background:#ececec;color:#000;font-weight:800}
 @media (max-width:600px){
   body{font-size:16px}
   .paper{padding:14px 10px}
@@ -62,17 +64,24 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
   .words-tbl td:first-child::before{content:none}
 }
 @media print{
-  body{background:#fff}
+  body{background:#fff;color:#000}
   body.printing #app{display:none}
   body.printing #print{display:block}
   main{padding:0;max-width:none}
   .bar,.tabs{display:none!important}
-  .paper{box-shadow:none;padding:0;background:#fff;margin-bottom:20px}
+  .paper{box-shadow:none;padding:0;background:#fff;color:#000;margin-bottom:20px}
+  .paper h2{background:#fff!important;color:#000!important;border:2px solid #000!important}
+  .paper h3{background:#f2f2f2!important;color:#000!important;border-inline-start:5px solid #000!important;border:1px solid #000}
+  .paper b{color:#000!important}
+  .need{background:#fff!important;border:1px solid #000!important;color:#000!important}
+  .sec-head{background:#efefef!important;color:#000!important;border:1px solid #000!important;border-inline-start:5px solid #000!important}
+  td,th{border:1px solid #000!important;color:#000!important}
+  th{background:#efefef!important}
   tr,h3{break-inside:avoid}
   h3{break-after:avoid}
   @page{
     margin:16mm 14mm 18mm 14mm;
-    @bottom-center{content:"© حقوق رائد الأبوعلي 202";font-family:"Tajawal",Tahoma,sans-serif;font-size:10pt;color:#4b5e7a}
+    @bottom-center{content:"© حقوق رائد الأبوعلي 202";font-family:"Tajawal",Tahoma,sans-serif;font-size:10pt;color:#000}
   }
 }
 </style>
@@ -197,15 +206,17 @@ function buildQuizPaper(idx,sol){
   ['القطعة الخاصة بالنموذج',passageFor(idx)],
   ['الأسئلة (القطعة + كامل الملخص)',sets[idx].map((q,i)=>{
    let b='';
-   if(q.t=='m')b=E(q.o.map(o=>sol&&o==q.a?`<b>● ${o}</b>`:`○ ${o}`).join('<br>'));
-   if(q.t=='f')b=E(sol?`<b>${q.a}</b>`:'______________________________');
-   if(q.t=='o')b=E(sol?`<b>DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi></b>`:'DO: ______________ IO: ______________');
-   if(q.t=='r')b=E(q.w.join(' / ')+'<br>'+(sol?`<b>${q.a}</b>`:'______________________________'));
-   const hdr=i===0?'<div class="sec-head">أولاً: أسئلة القطعة</div>':i===pCount?'<div class="sec-head">ثانياً: أسئلة الملخص كاملة</div>':'';
-   const repeatPassage=i>0&&i%11===0?`<div class="print-passage-box">${passageFor(idx)}</div>`:'';
-   return `${hdr}${repeatPassage}<div class="pq"><b>${i+1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q)?'':'class="en"'}>${q.q}</div>${b}</div>`;
+   if(q.t=='m')b=`<div class="en">`+q.o.map(o=>{
+    const isOk=sol&&o==q.a;
+    return `<div class="opt-line${isOk?' opt-correct':''}">${isOk?'[ ✓ ] ':'[   ] '}${o}</div>`;
+   }).join('')+`</div>`;
+   if(q.t=='f')b=sol?`<div class="ans-box en">الإجابة: ${q.a}</div>`:E('________________________________________');
+   if(q.t=='o')b=sol?`<div class="ans-box en">DO: ${q.a[0]}  |  IO: <bdi>${q.a[1]}</bdi></div>`:E('DO: ___________________   IO: ___________________');
+   if(q.t=='r')b=E(q.w.join(' / '))+(sol?`<div class="ans-box en">الترتيب الصحيح: ${q.a}</div>`:E('________________________________________'));
+   const hdr=i===0?'<div class="sec-head">أولاً: أسئلة القطعة (1–5)</div>':i===pCount?'<div class="sec-head">ثانياً: أسئلة الملخص كاملة (6–33)</div>':'';
+   return `${hdr}<div class="pq"><b>${i+1}.</b><div ${/^[\u0600-\u06FF]/.test(q.q)?'':'class="en"'}>${q.q}</div>${b}</div>`;
   }).join('')],
-  ['التعبير','<p>'+topics+'</p>'+(sol?'<p><b>مثال:</b></p>'+sample:'<div class="line"></div>'.repeat(8))]
+  ['التعبير','<p>'+topics+'</p>'+(sol?'<div class="ans-box" style="display:block;font-weight:500"><b>مثال:</b>'+sample+'</div>':'<div class="line"></div>'.repeat(8))]
  ],idx>0?'page-break':'');
 }
 
