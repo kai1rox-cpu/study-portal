@@ -49,6 +49,21 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 .ans-box{margin-top:6px;padding:5px 10px;border:1.5px solid #000;border-radius:6px;background:#f0f0f0;color:#000;font-weight:800;display:inline-block}
 .opt-line{padding:3px 6px;margin:2px 0;border-radius:4px}
 .opt-correct{border:1.5px solid #000;background:#ececec;color:#000;font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.fr>span{padding:0 8px}.fr>span+span{border-top:2px solid currentColor}
+.math{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.15rem;margin:8px 0;overflow-x:auto}
+.math em{white-space:nowrap;display:inline-block;font-style:normal;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:1px 8px}
+.step{margin:10px 0;padding-inline-start:12px;border-inline-start:3px solid #3b78c4}.step strong{display:block;font-weight:500}
+.ex{border-bottom:1px solid #8886;padding:8px 0 14px;break-inside:avoid}
+.orb{display:inline-block;margin:0 10px}.orb>span{display:flex}.orb i{display:block;min-width:36px;font-style:normal;border:2px solid currentColor;margin-inline-start:-2px}
+.lewis{display:inline-block;line-height:1.1;font-size:1.5rem}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border:1.5px solid var(--line);border-radius:10px}
+.q label:hover{border-color:#6fb3ff}
+.q label:has(input:checked){border-color:var(--hi);background:#f2c14e22}
+.q label.right,.q label.right:has(input:checked){border-color:#4ade80;background:#4ade8022}.q label.right::after{content:"✓";margin-inline-start:auto;color:#4ade80}
+.q label.wrong,.q label.wrong:has(input:checked){border-color:#f87171;background:#f8717122}.q label.wrong::after{content:"✗";margin-inline-start:auto;color:#f87171}
+.q input[type=radio]{width:18px;height:18px;accent-color:var(--hi);flex:none}
+.q label:has(select){border:0;padding:0}
 @media (max-width:600px){
   body{font-size:16px}
   .paper{padding:14px 10px}
@@ -63,6 +78,41 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
   .words-tbl td:first-child{width:100%;font-weight:800;background:#f4f8fd}
   .words-tbl td:first-child::before{content:none}
 }
+.seg{margin-top:10px}.seg>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{margin:0}
+.q{border-radius:14px}.q>b:first-child{color:var(--hi)}
+.q div.en{font-size:1.08rem;margin:8px 0}
+.q textarea{direction:ltr}
+@media (max-width:600px){
+ main{padding:12px 10px}
+ .paper,.q{overflow-wrap:break-word}
+ .tabs{position:static;gap:6px}.tabs button{min-width:0;flex:1 1 30%;min-height:46px;line-height:1.4}
+ .bar span{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .bar>button{width:100%}
+ button{min-height:44px}
+ .q{padding:12px}
+ .chips button{max-width:100%;text-align:left}
+ .fr{margin:0 2px}.fr>span{padding:0 3px}.math{font-size:.92rem}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}.grid button{padding:14px 10px;min-height:0}.grid b{font-size:1.05rem}.grid span{display:block;font-size:.8rem;line-height:1.5}
+}
+:root{--bg:#0f1f2e;--card:#172b3f;--line:#2c4760;--mu:#a9bdd0;--hi:#ffd166}
+main>h1{margin-top:8px}
+.grid button{border-radius:18px;border:1px solid var(--line);border-top:6px solid var(--c);background:var(--card)}
+.grid i{width:58px;height:58px;line-height:58px;text-align:center;border-radius:14px;background:#0f1f2e;margin-bottom:10px}
+button{border-radius:10px}
+.tabs{background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--line)}
+.tabs button{border-color:transparent;background:transparent}
+.tabs button.on{background:var(--hi)}
+h1{border-bottom:4px solid var(--hi);padding-bottom:8px;margin-bottom:16px}
+.paper h2{background:#173a5e}
+.q{box-shadow:0 3px 0 #0a1621}
+.q input,.q textarea,textarea{background:#0f1f2e;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+#score:not(:empty){text-align:center;background:var(--card);border:2px solid var(--hi);border-radius:14px;padding:12px}
+button.main{padding:8px 20px}
+.wbank{background:#fbfcfe;color:#173a5e;border-radius:14px;padding:14px;margin-bottom:14px}
+.wbank p{margin:0 0 10px;font-size:.9rem}
+.wbank>div{display:flex;flex-wrap:wrap;gap:8px}
+.wbank button{background:#fff3cc;color:#173a5e;border:1.5px solid #e0b84a;font-weight:800}
+.wbank button.used{opacity:.4;text-decoration:line-through}
 @media print{
   body{background:#fff;color:#000}
   body.printing #app{display:none}
@@ -144,7 +194,13 @@ passive.map((p,i)=>T([['سؤال '+(i+1),''],['Active (المعلوم)',E(p[0])]
 ['المفعول به — صفحة 56',N('حدّد <bdi>DO</bdi> و <bdi>IO</bdi> في الجملة.')+T([['النوع','السؤال اللي تسأله'],['DO (المباشر)','ماذا؟ أو مَن؟'],['IO (غير المباشر)','لِمَن؟']])+'<ul><li>مع <bdi>to / for</bdi>: يجي DO ثم IO.</li><li>بدونها: يجي IO ثم DO.</li></ul><h4>جمل الكتاب</h4>'+T([['الجملة','DO','IO'],['John wrote the poem.','the poem','لا يوجد'],['John likes his new teacher.','his new teacher','لا يوجد'],['John wrote the poem for his mother.','the poem','his mother'],['John read the poem to the audience.','the poem','the audience'],['She gave me the remote control.','the remote control','me'],['She gave it to me.','it','me']])+'<h4>جمل الدفتر</h4>'+T([['الجملة','DO','IO'],['I read the book.','the book','لا يوجد'],['I read Ali’s book.','book','لا يوجد'],['I will send you an email.','an email','you']])],
 ['الكلمات — صفحة 69',N('اختر معنى كل كلمة.')+words([['income','money received or earned','الدخل'],['cooperate','to work together well','يتعاون'],['respectful','polite, showing consideration','محترم']])],
 ['ترتيب الجمل — صفحة 70',N('رتّب الكلمات لتكوين جملة صحيحة.')+T([['الكلمات','الجواب'],[E('he / that / bring his résumé to the interview / he recommended'),E('<b>He recommended that he bring his résumé to the interview.</b>')],[E('I / to tell me / want / you / about any problems you have'),E('<b>I want you to tell me about any problems you have.</b>')]])],
-['الكلمات — صفحة 83',N('أكمل الفراغ بالكلمة المناسبة.')+fill([['It’s freezing in here. Why is the ____ set so high?','air conditioner','مكيف الهواء'],['____ food is produced entirely without chemicals.','Organic','عضوي'],['Pollution is the ____ of many environmental problems.','source','مصدر']])]];
+['الكلمات — صفحة 83',N('أكمل الفراغ بالكلمة المناسبة.')+fill([['It’s freezing in here. Why is the ____ set so high?','air conditioner','مكيف الهواء'],['____ food is produced entirely without chemicals.','Organic','عضوي'],['Pollution is the ____ of many environmental problems.','source','مصدر']])],
+['طريقة كتابة التعبير (Paragraph) من 5 جمل فأكثر',
+N('تعلّم كيف تبني تعبيراً متكاملاً من 5 جمل أو أكثر مع مراعاة علامات الترقيم.')+
+'<p><b>بناء الجملة الواحدة:</b></p>'+E('Subject (فاعل) + Verb (فعل) + Object/Complement (تكملة)')+
+'<p><b>هيكل التعبير (5 جمل أو أكثر):</b></p><ol><li><bdi>Topic Sentence</bdi> (مقدمة)</li><li><bdi>Supporting Sentences</bdi> (3 جمل داعمة أو أكثر: تفاصيل/أسباب/أمثلة)</li><li><bdi>Concluding Sentence</bdi> (خاتمة)</li></ol>'+
+'<p><b>قواعد الترقيم (Punctuation):</b></p><ul><li><bdi>Capital Letter</bdi> في بداية كل جملة ومع الضمير <bdi>I</bdi> وأسماء العلم والأيام والمدن.</li><li><bdi>Period (.)</bdi> في نهاية كل جملة خبرية.</li><li><bdi>Comma (,)</bdi> للفصل بين عناصر القائمة وبعد كلمات الربط مثل <bdi>First,</bdi> / <bdi>Also,</bdi> / <bdi>Finally,</bdi>.</li><li><bdi>Question Mark (?)</bdi> في نهاية السؤال فقط.</li></ul>'+
+'<p><b>مثال تطبيقي جاهز (5 جمل):</b></p>'+E('<b>"My favorite hobby is playing volleyball. First, I play it every afternoon after school with my friends. It helps me stay active, healthy, and strong. Also, teamwork makes the game very exciting. Finally, I think everyone should try playing a sport they love."</b>')]];
 
 const M=(p,q,o,why)=>({t:'m',p,q,o,a:o[0],why});
 const F=(p,q,a,why,alt=[])=>({t:'f',p,q,a,why,alt});
@@ -180,19 +236,117 @@ F('P83','It’s freezing! Why is the ____ set so high?','air conditioner','air c
 M('P83','Food produced entirely without chemicals is…',['organic','insured','respectful'],'organic = عضوي'),
 F('P83','Pollution is the ____ of many environmental problems.','source','source = مصدر')];
 
+const D={'are':['is','am'],'inmate':['suspect','jury'],'insured':['installed','plotted'],'installed':['insured','hijacked'],'broadcast':['plot','hijack'],'puzzling':['organic','respectful'],'cooperate':['decline','plot'],'air conditioner':['antivirus','house alarm'],'source':['suspect','income']};
+bank.forEach(q=>{
+ if(q.t=='f'&&D[q.a]){q.t='m';q.o=[q.a,...D[q.a]]}
+ if(q.p=='P22'){
+  const i=passive.findIndex(x=>q.q.includes(x[0]));
+  q.t='f';q.q='حوّل للمجهول: <bdi dir="ltr">'+passive[i][0]+'</bdi>';
+  q.a=passive[i][1].replace(/[()]/g,'');q.alt=[passive[i][1].replace(/ \(by[^)]*\)| by [^.]*(?=\.)/,'')];
+ }
+});
 const P=(q,o,why)=>({t:'m',p:'القطعة',q,o,a:o[0],why});
 const W=(q,a,alt)=>({t:'f',p:'القطعة',q:q+' (اكتب إجابة قصيرة)',a,why:'نجاوب بنفس الفعل اللي بدأ به السؤال',alt:[alt]});
 const models=[
 ['Sara’s Job','Sara is a cybersecurity employee. Last week, a hacker tried to hijack the company’s system. Sara installed a new antivirus, and the files were protected. The suspect was found two days later by the police. Her manager sent her a thank-you email.',
 [P('What did Sara install?',['A new antivirus','A house alarm','An air conditioner'],'Sara installed a new antivirus'),P('Was the suspect found?',['Yes, he was.','No, he wasn’t.'],'The suspect was found'),W('Is Sara a police officer?','No, she isn’t.','No, she is not'),P('The files ____ protected.',['were','was','is'],'files جمع وماضي'),P('“Her manager sent her a thank-you email.” The indirect object is:',['her','a thank-you email','Her manager'],'IO = لمن أرسل؟')]],
 ['The Missing Watch','Omar had an expensive watch, and it was insured. One night, it was stolen from his house. The case was puzzling until a neighbor showed the police a video. The watch was found in a trash can. After that, Omar had a new alarm installed.',
-[P('Where was the watch found?',['In a trash can','In a car','At school'],'was found in a trash can'),P('Was the watch insured?',['Yes, it was.','No, it wasn’t.'],'it was insured'),W('Was the case easy to understand at first?','No, it wasn’t.','No, it was not'),P('“puzzling” means:',['difficult to understand','very cheap','very polite'],'puzzling = محيّر'),P('“It was stolen from his house.” This sentence is:',['Passive','Active'],'was + V3')]],
+[P('Where was the watch found?',['In a trash can','In a car','At school'],'was found in a trash can'),P('Was the watch insured?',['Yes, it was.','No, it wasn’t.'],'it was insured'),W('Was the case easy to understand at first?','No, it wasn’t.','No, it is not'),P('“puzzling” means:',['difficult to understand','very cheap','very polite'],'puzzling = محيّر'),P('“It was stolen from his house.” This sentence is:',['Passive','Active'],'was + V3')]],
 ['A Green School','Our school started a new project last month. Students cooperate to keep the classrooms clean. They are respectful to each other, and they grow organic vegetables in a small garden. Many of them ride bikes because cars are a source of pollution. The principal gave them a prize.',
 [P('What do the students grow?',['Organic vegetables','Bananas','Flowers'],'they grow organic vegetables'),P('Do the students cooperate?',['Yes, they do.','No, they don’t.'],'Students cooperate'),W('Is the garden big?','No, it isn’t.','No, it is not'),P('“cooperate” means:',['to work together well','to refuse','to plan something secretly'],'cooperate = يتعاون'),P('“The principal gave them a prize.” The direct object is:',['a prize','them','The principal'],'DO = أعطى ماذا؟')]]];
 
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const M$=t=>`<div class="math">${t}</div>`;
+const step=(t,b)=>`<div class="step"><strong>${t}</strong>${b}</div>`;
+const orb=(n,...b)=>`<span class="orb"><span>${b.map(x=>`<i>${x}</i>`).join('')}</span>${n}</span>`;
+const chemStudy=[['القسم','المحتوى','عدد الأسئلة'],
+['أولاً: الاختيار من متعدد','الموجات، الروابط، التغيرات الفيزيائية، الغازات، الجدول الدوري، حالات المادة','20 سؤال'],
+['ثانياً: المصطلح العلمي','الرنين، التدفق، طاقة التأين، المادة الصلبة البلورية، القاعدة الثمانية، الميل الإلكتروني','6 مصطلحات'],
+['ثالثاً: صح أو خطأ','أعداد الكم والمجالات، اللزوجة، التوتر السطحي، الرابطة الأيونية، طاقة التأين','5 فقرات'],
+['رابعاً: الأسئلة المقالية','الحسابات الكيميائية، التوزيع الإلكتروني، دالتون، القانون العام للغازات، بويل، تحديد الموقع','6 مسائل']];
+
+const chemMCQ=[
+['أقصر مسافة بين قمتين متتاليتين أو قاعين متتاليين:','الطول الموجي (λ)',['التردد','سعة الموجة','طاقة الكم']],
+['الرابطة التساهمية الأطول:','الرابطة التساهمية الأحادية',['الرابطة الثنائية','الرابطة الثلاثية','الرابطة التناسقية']],
+['من التغيرات الفيزيائية التالية يعد طارداً للحرارة:','التجمد / التكثف / الترسب',['الانصهار','التبخر','التسامي']],
+['أي من القوانين الرياضية التالية يعبر عن قانون بويل:','<bdi dir="ltr">P₁V₁ = P₂V₂</bdi>',[`<bdi dir="ltr">${FR('V₁','T₁')} = ${FR('V₂','T₂')}</bdi>`,`<bdi dir="ltr">${FR('P₁','T₁')} = ${FR('P₂','T₂')}</bdi>`,'<bdi dir="ltr">PV = nRT</bdi>']],
+['تُعرف قوة الترابط بين الجسيمات بـ:','القوى بين الجزيئات / قوة التماسك',['طاقة التأين','السعة الحرارية','الميل الإلكتروني']],
+['تعتمد الحسابات الكيميائية على قانون:','حفظ الكتلة',['الضغوط الجزئية','النسب المتضاعفة','ثبات الطاقة']],
+['أي العناصر التالية أكثر نشاطاً وأعلى كهروسالبية:','الفلور (F)',['الكلور (Cl)','الأكسجين (O)','الصوديوم (Na)']],
+['الأيون السالب الذي يكتسب إلكتروناً أو أكثر هو:','الأنيون',['الكاتيون','النظير','الراديكال']],
+['الصيغة الكيميائية لمركب ثالث أكسيد الكبريت هي:','SO3',['SO2','S3O','SO4']],
+['عدد المجالات الفرعية في المستوى الثانوي p:','3',['1','5','7']],
+['شحنة الأيون المتكون من عناصر المجموعة 16 غالباً هي:','-2',['+2','-1','+1']],
+['يُعتبر من الفلزات:','الصوديوم',['الكبريت','النيون','الكلور']],
+['تُسمى الحالة التي تكون فيها إلكترونات الذرة في أدنى طاقة:','حالة الاستقرار',['حالة الإثارة','طيف الانبعاث','حالة التأين']],
+['مقياس مقاومة السائل للتدفق والانسياب هو:','اللزوجة',['التوتر السطحي','الكثافة','الانتشار']],
+['الحجم الذي يشغله مول واحد عند (STP):','الحجم المولاري',['الكتلة المولية','الكثافة','الضغط الجزئي']],
+['صيغة حمض الهيدروكلوريك:','HCl',['H2SO4','HNO3','NaOH']],
+['شكل المستوى الفرعي p هو:','فصّين',['كروي','معقد','هرمي']],
+['الهالوجينات عناصر المجموعة:','17',['1','2','18']],
+['الرابطة التي تتكون بين الهيدروجين وذرة (N / O / F) في جزيء آخر تسمى:','الرابطة الهيدروجينية',['الرابطة الأيونية','الرابطة الفلزية','قوى التشتت']],
+['وجود عنصر بثلاثة أشكال في الحالة الفيزيائية نفسها يسمى:','التأصل',['التسامي','التأين','التكثف']]];
+
+const chemTerms=[
+['الرنين','حالة تحدث عندما يكون هناك احتمال لرسم أكثر من تركيب لويس صحيح لنفس الجزيء أو الأيون.'],
+['التدفق','هروب الغاز عبر ثقب صغير.'],
+['طاقة التأين','الطاقة اللازمة لانتزاع إلكترون من ذرة العنصر في الحالة الغازية.'],
+['المادة الصلبة البلورية','مادة ذراتها أو أيوناتها أو جزيئاتها مرتبة في شكل هندسي منتظم.'],
+['القاعدة الثمانية','الذرة تكتسب أو تفقد أو تشارك بالإلكترونات لتصل إلى ثمانية إلكترونات تكافؤ في مستوى طاقتها الخارجي.'],
+['الميل الإلكتروني','مقياس لقابلية الذرة على استقبال الإلكترون.']];
+
+const chemTF=[
+['عدد الإلكترونات في المستوى الفرعي الواحد لا يزيد عن إلكترونين فقط ويدوران في الاتجاه المعاكس.','صح'],
+['العلاقة بين درجة الحرارة واللزوجة علاقة طردية.','خطأ'],
+['التوتر السطحي العالي للماء يعود إلى قدرته في تكوين روابط هيدروجينية.','صح'],
+['الرابطة الأيونية تحدث غالباً بين فلز ولا فلز.','صح'],
+['طاقة التأين الثانية لعنصر ما أكبر من طاقة التأين الأولى له.','صح']];
+
+const chemEssay=[
+['1. احسب عدد مولات CS₂ الناتجة من تفاعل <bdi dir="ltr">1.5 mol</bdi> من S₈: <bdi dir="ltr">2CH₄ + S₈ → 2CS₂ + 4H₂S</bdi>',
+ step('الفكرة: المعادلة تقول إن كل 1 mol من S₈ يعطي 2 mol من CS₂.','')+
+ step('نضرب المعطى في النسبة المولية، ووحدة S₈ تنشال من فوق وتحت',M$(`1.5 mol S₈ × ${FR('2 mol CS₂','1 mol S₈')} = <em>3 mol CS₂</em>`))],
+['2. اكتب التوزيع الإلكتروني للكربون C (عدده الذري 6) وارسم مربعات الأسهم والتمثيل النقطي.',
+ step('التوزيع: 6 إلكترونات نعبيها من الأقل طاقة',M$('1s² 2s² 2p²'))+
+ step('مربعات الأسهم (في p نحط سهم في كل مربع قبل ما نزاوج: قاعدة هوند)',M$(orb('1s','↑↓')+orb('2s','↑↓')+orb('2p','↑','↑',' ')))+
+ step('التمثيل النقطي: 4 إلكترونات في المستوى الخارجي، يعني 4 نقاط',M$('<span class="lewis">·<br>· C ·<br>·</span>'))],
+['3. الضغط الكلي لخليط N₂ و CO₂ و O₂ يساوي <bdi dir="ltr">0.97 atm</bdi>، وضغط CO₂ الجزئي <bdi dir="ltr">0.70 atm</bdi>، وضغط N₂ الجزئي <bdi dir="ltr">0.12 atm</bdi>. احسب الضغط الجزئي لـ O₂.',
+ step('قانون دالتون: الضغط الكلي = مجموع الضغوط الجزئية',M$('P<sub>total</sub> = P<sub>N₂</sub> + P<sub>CO₂</sub> + P<sub>O₂</sub>'))+
+ step('نخلي المطلوب لحاله ثم نعوض',M$('P<sub>O₂</sub> = 0.97 − 0.70 − 0.12 = <em>0.15 atm</em>'))],
+['4. اكتب القانون العام للغازات مع تعريف كل حد.',
+ step('القانون',M$(`${FR('P₁V₁','T₁')} = ${FR('P₂V₂','T₂')}`))+
+ step('الحدود: P الضغط، V الحجم، T الحرارة بالكلفن. رقم 1 قبل التغير ورقم 2 بعده.','')],
+['5. عينة هيليوم حجمها <bdi dir="ltr">1.0 L</bdi> وضغطها <bdi dir="ltr">0.988 atm</bdi>. ما ضغطها إذا صار حجمها <bdi dir="ltr">2.0 L</bdi> مع ثبات الحرارة؟',
+ step('الحرارة ثابتة، إذن نستخدم قانون بويل',M$('P₁V₁ = P₂V₂'))+
+ step('نقسم الطرفين على V₂ ثم نعوض',M$(`P₂ = ${FR('P₁V₁','V₂')} = ${FR('0.988 atm × 1.0 L','2.0 L')} = <em>0.494 atm</em>`))+
+ step('تأكد: الحجم تضاعف فالضغط صار النصف.','')],
+['6. حدد الفئة والدورة والمجموعة: (أ) <bdi dir="ltr">[Ar] 4s² 3d¹⁰ 4p⁵</bdi>  (ب) <bdi dir="ltr">[Ar] 4s² 3d¹⁰ 4p⁶</bdi>',
+ step('الفئة: آخر حرف p، إذن فئة p. الدورة: أكبر رقم 4، إذن الدورة الرابعة.','')+
+ step('المجموعة: نجمع إلكترونات s و d و p بعد القوس','')+
+ step('(أ) البروم Br',M$('2 + 10 + 5 = <em>17</em>'))+
+ step('(ب) الكريبتون Kr',M$('2 + 10 + 6 = <em>18</em>'))]];
+
+const chemSummary=[
+['أولاً: الاختيار من متعدد',T([['#','السؤال','الإجابة'],...chemMCQ.map(([q,a],i)=>[String(i+1),q,`<b>${a}</b>`])])],
+['ثانياً: المصطلح العلمي',T([['#','المصطلح','التعريف'],...chemTerms.map(([t,d],i)=>[String(i+1),`<b>${t}</b>`,d])])],
+['ثالثاً: صح أو خطأ',T([['#','العبارة','الإجابة'],...chemTF.map(([q,a],i)=>[String(i+1),q,`<b>${a}</b>`])])],
+['رابعاً: الأسئلة المقالية',chemEssay.map(([q,a])=>`<div class="ex"><p><strong>${q}</strong></p>${a}</div>`).join('')]
+];
+
+const chemQuiz=[
+...chemMCQ.map(([q,a,wr])=>({t:'m',p:'اختيار من متعدد',q,o:[a,...wr],a,why:a})),
+...chemTerms.map(([t,d])=>({t:'f',p:'المصطلح العلمي',q:d,a:t,why:`المصطلح الصحيح هو: ${t}`,alt:[]})),
+...chemTF.map(([q,a])=>({t:'m',p:'صح أو خطأ',q,o:['صح','خطأ'],a,why:`الإجابة الصحيحة: ${a}`}))
+];
+
 let model=0, sub=null, tab=0, quiz=[], order=[], picked={};
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
-const norm=s=>s.toLowerCase().replace(/é/g,'e').replace(/[’']/g,'').replace(/[^a-z0-9$\u0600-\u06FF]+/g,' ').trim();
+const bankNames=chemTerms.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'ar'));
+const termBank=()=>`<div class="wbank"><strong>المصطلحات</strong><p>اكتب المصطلح تحت تعريفه، أو اضغط على الخانة ثم اضغط المصطلح.</p><div>${bankNames.map(t=>`<button type="button" onclick="putTerm(this.textContent)">${t}</button>`).join('')}</div></div>`;
+let lastTerm=null;
+function markTerms(){const used=[...document.querySelectorAll('.term')].map(x=>norm(x.value));document.querySelectorAll('.wbank button').forEach(b=>b.classList.toggle('used',used.includes(norm(b.textContent))))}
+function putTerm(t){const all=[...document.querySelectorAll('.term')];const el=lastTerm&&lastTerm.isConnected&&!lastTerm.value?lastTerm:all.find(x=>!x.value)||lastTerm;if(!el)return;el.value=t;lastTerm=null;markTerms()}
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u065F]/g,'').toLowerCase().replace(/(\d),(?=\d)/g,'$1').replace(/é/g,'e').replace(/[’']/g,'').replace(/[^a-z0-9$\u0600-\u06FF]+/g,' ').trim();
 const sets=models.map(m=>[...m[2],...bank]);
 const passageFor=idx=>`<div class="en"><h3>${models[idx][0]}</h3><p>${models[idx][1]}</p></div>`;
 const passage=()=>passageFor(model);
@@ -220,50 +374,88 @@ function buildQuizPaper(idx,sol){
  ],idx>0?'page-break':'');
 }
 
+function buildChemQuizPaper(sol){
+ return paper(`اختبار كيمياء 2-1${sol?' (مع الحل)':''}`,[
+  ['أولاً: الاختيار من متعدد',chemMCQ.map(([q,a,wr],i)=>`<div class="pq"><b>${i+1}.</b> ${q}`+[a,...wr].map(o=>{
+   const isOk=sol&&o==a;
+   return `<div class="opt-line${isOk?' opt-correct':''}">${isOk?'[ ✓ ] ':'[   ] '}${o}</div>`;
+  }).join('')+`</div>`).join('')],
+  ['ثانياً: المصطلح العلمي',`<div class="need">المصطلحات: ${bankNames.join('، ')}</div>`+chemTerms.map(([t,d],i)=>`<div class="pq"><b>${i+1}.</b> ${d}`+(sol?`<div class="ans-box">المصطلح: ${t}</div>`:'<div class="line"></div>')+`</div>`).join('')],
+  ['ثالثاً: صح أو خطأ',chemTF.map(([q,a],i)=>`<div class="pq"><b>${i+1}.</b> ${q}`+(sol?`<div class="ans-box">الإجابة: ${a}</div>`:'<div>( صح / خطأ )</div>')+`</div>`).join('')],
+  ['رابعاً: الأسئلة المقالية',chemEssay.map(([q,a])=>`<div class="pq"><b>${q}</b>`+(sol?`<div class="ans-box" style="display:block;font-weight:500">${a}</div>`:'<div class="line"></div>'.repeat(3))+`</div>`).join('')]
+ ]);
+}
+
 function pdf(kind){
  let h='';
- if(kind=='t'||kind=='all')h+=paper('تحديد اللغة الإنجليزية',[['المقرر',T(study)]]);
- if(kind=='s'||kind=='all')h+=paper('ملخص اللغة الإنجليزية',summary,kind=='all'?'page-break':'');
- if(kind=='qb'||kind=='qs')h=buildQuizPaper(model,kind=='qs');
- if(kind=='all_qb'||kind=='all_qs'){
-  const sol=kind=='all_qs';
-  h=models.map((_,idx)=>buildQuizPaper(idx,sol)).join('');
+ if(sub===3){
+  if(kind=='t'||kind=='all')h+=paper('تحديد الكيمياء (كيمياء 2-1)',[['المقرر',T(chemStudy)]]);
+  if(kind=='s'||kind=='all')h+=paper('ملخص الكيمياء (كيمياء 2-1)',chemSummary,kind=='all'?'page-break':'');
+  if(kind=='qb'||kind=='qs')h=buildChemQuizPaper(kind=='qs');
+ }else{
+  if(kind=='t'||kind=='all')h+=paper('تحديد اللغة الإنجليزية',[['المقرر',T(study)]]);
+  if(kind=='s'||kind=='all')h+=paper('ملخص اللغة الإنجليزية',summary,kind=='all'?'page-break':'');
+  if(kind=='qb'||kind=='qs')h=buildQuizPaper(model,kind=='qs');
+  if(kind=='all_qb'||kind=='all_qs'){
+   const sol=kind=='all_qs';
+   h=models.map((_,idx)=>buildQuizPaper(idx,sol)).join('');
+  }
  }
  $('#print').innerHTML=h;document.body.classList.add('printing');print();
 }
 onafterprint=()=>document.body.classList.remove('printing');
 
-function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i?'قالب جاهز للتعبئة':'التحديد والملخص والاختبار'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
+function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i===0||i===3?'التلخيص والاختبار جاهز':'التلخيص والاختبار لم يجهز بعد'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
 function openSub(i){sub=i;tab=0;view()}
 function setTab(i){tab=i;view()}
 function view(){
- app.innerHTML=`<div class="bar"><button onclick="home()">المواد الدراسية</button>${!sub&&tab<2?`<span><button class="main" onclick="pdf('${tab?'s':'t'}')">PDF ${tab?'الملخص':'التحديد'}</button> <button onclick="pdf('all')">PDF التحديد والملخص</button></span>`:''}</div><h1>${subjects[sub][0]}</h1><div class="tabs">${['التحديد','الملخص','الاختبار التفاعلي'].map((n,i)=>`<button class="${i==tab?'on':''}" onclick="setTab(${i})">${n}</button>`).join('')}</div><div id="c"></div><div class="copy">${COPY}</div>`;
+ const hasContent=sub===0||sub===3;
+ app.innerHTML=`<div class="bar"><button onclick="home()">المواد الدراسية</button>${hasContent&&tab<2?`<span><button class="main" onclick="pdf('${tab?'s':'t'}')">PDF ${tab?'الملخص':'التحديد'}</button> <button onclick="pdf('all')">PDF التحديد والملخص</button></span>`:''}</div><h1>${subjects[sub][0]}</h1><div class="tabs">${['التحديد','الملخص','الاختبار التفاعلي'].map((n,i)=>`<button class="${i==tab?'on':''}" onclick="setTab(${i})">${n}</button>`).join('')}</div><div id="c"></div><div class="copy">${COPY}</div>`;
  const c=$('#c'),name=subjects[sub][0];
- if(tab==2&&!sub)return startQuiz();
- if(sub){c.innerHTML=tab<2?paper((tab?'ملخص ':'تحديد ')+name,[[tab?'الملخص':'التحديد','<p>لم تتم إضافة المحتوى بعد.</p>']]):'<div class="q">لم تتم إضافة أسئلة بعد.</div>';return}
- c.innerHTML=tab?paper('ملخص اللغة الإنجليزية',summary):paper('تحديد اللغة الإنجليزية',[['المقرر <bdi>English</bdi>',T(study)]]);
+ if(sub===0){
+  if(tab==2)return startQuiz();
+  c.innerHTML=tab?paper('ملخص اللغة الإنجليزية',summary):paper('تحديد اللغة الإنجليزية',[['المقرر <bdi>English</bdi>',T(study)]]);
+  return;
+ }
+ if(sub===3){
+  if(tab==2)return startChemQuiz();
+  c.innerHTML=tab?paper('ملخص الكيمياء (كيمياء 2-1)',chemSummary):paper('تحديد الكيمياء (كيمياء 2-1)',[['المقرر <bdi>كيمياء 2-1</bdi>',T(chemStudy)]]);
+  return;
+ }
+ c.innerHTML=tab<2?paper((tab?'ملخص ':'تحديد ')+name,[[tab?'الملخص':'التحديد','<p>لم تتم إضافة المحتوى بعد.</p>']]):'<div class="q">لم تتم إضافة أسئلة بعد.</div>';
 }
 function startQuiz(){
  picked={};quiz=sets[model];order=quiz.map(q=>q.t=='m'?shuffle(q.o):q.t=='r'?shuffle(q.w):null);
  const pCount=models[model][2].length;
  $('#c').innerHTML=`<div class="tabs">${models.map((m,i)=>`<button class="${i==model?'on':''}" onclick="model=${i};startQuiz()">نموذج ${i+1} (${m[0]})</button>`).join('')}</div><div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button onclick="pdf('qs')">PDF مع الحل</button></span><span><button class="main" onclick="pdf('all_qb')">PDF جميع النماذج (بدون حل)</button> <button onclick="pdf('all_qs')">PDF جميع النماذج (مع الحل)</button></span></div><div class="q">${passage()}</div>`+quiz.map((q,i)=>{let b='';
   if(q.t=='m')b=order[i].map((o,j)=>`<label class="en"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
-  if(q.t=='f')b=`<input id="q${i}" autocomplete="off" spellcheck="false" placeholder="Type your answer">`;
-  if(q.t=='o'){const op=q.opts;b=['DO','IO'].map((n,k)=>`<label>${n}: <select id="q${i}_${k}"><option value="">اختر</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}
+  if(q.t=='f')b=`<textarea id="q${i}" rows="3" dir="ltr" autocapitalize="sentences" spellcheck="false" placeholder="Type your answer"></textarea>`;
+  if(q.t=='o')b=['DO المفعول المباشر','IO المفعول غير المباشر'].map((n,k)=>`<div class="seg"><strong>${n}</strong><div>${q.opts.map((x,j)=>`<label><input type="radio" name="q${i}_${k}" value="${j}"><bdi>${x}</bdi></label>`).join('')}</div></div>`).join('');
   if(q.t=='r')b=`<div>اضغط الأجزاء بالترتيب (اضغط المختار لإرجاعه)</div><div id="q${i}"></div>`;
   const hdr=i===0?'<div class="sec-head">أولاً: أسئلة القطعة (1–5)</div>':i===pCount?'<div class="sec-head">ثانياً: أسئلة الملخص كاملة (6–33)</div>':'';
   return `${hdr}<div class="q" id="box${i}"><b>${i+1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q)?'dir="rtl"':'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+`<div class="q"><b>التعبير</b><p>${topics}</p><textarea rows="8" dir="ltr" placeholder="Write here..."></textarea><div>التعبير ما يتصحح تلقائياً.</div></div><div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين إجابات هذا النموذج؟')){startQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
  quiz.forEach((q,i)=>{if(q.t=='r'){picked[i]=[];chips(i)}});
+}
+function startChemQuiz(){
+ picked={};quiz=chemQuiz;order=quiz.map(q=>q.t=='m'?shuffle(q.o):null);
+ $('#c').innerHTML=`<div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button class="main" onclick="pdf('qs')">PDF مع الحل</button></span></div>`+quiz.map((q,i)=>{let b='';
+  if(q.t=='m')b=order[i].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
+  if(q.t=='f')b=`<input id="q${i}" class="term" style="direction:rtl" autocomplete="off" spellcheck="false" placeholder="اكتب المصطلح العلمي" onfocus="lastTerm=this" oninput="markTerms()">`;
+  const hdr=i===0?'<div class="sec-head">أولاً: الاختيار من متعدد (1–20)</div>':i===20?'<div class="sec-head">ثانياً: المصطلح العلمي (21–26)</div>'+termBank():i===26?'<div class="sec-head">ثالثاً: صح أو خطأ (27–31)</div>':'';
+  return `${hdr}<div class="q" id="box${i}"><b>${i+1}. ${q.p}</b><div>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+
+  `<div class="sec-head">رابعاً: الأسئلة المقالية (لا تُصحح تلقائياً)</div>`+
+  chemEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--hi)">عرض الحل النموذجي</summary><div style="margin-top:6px">${a}</div></details></div>`).join('')+
+  `<div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين الإجابات؟')){startChemQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
 }
 function chips(i){const p=picked[i];$('#q'+i).innerHTML=`<div class="chips" style="border-bottom:1px solid var(--line)">${p.map((k,n)=>`<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}</div><div class="chips">${order[i].map((w,k)=>p.includes(k)?'':`<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}</div>`}
 function check(){let s=0;
  quiz.forEach((q,i)=>{let ok;
   if(q.t=='m'){const r=$(`[name=q${i}]:checked`);ok=r&&order[i][r.value]==q.a}
   if(q.t=='f')ok=[q.a,...q.alt].some(a=>norm(a)==norm($('#q'+i).value));
-  if(q.t=='o')ok=q.a.every((a,k)=>norm($(`#q${i}_${k}`).value)==norm(a));
+  if(q.t=='o')ok=q.a.map((a,k)=>{let good=false;document.getElementsByName(`q${i}_${k}`).forEach(r=>{const hit=q.opts[r.value]==a,l=r.parentElement;l.classList.toggle('right',hit);l.classList.toggle('wrong',r.checked&&!hit);if(r.checked&&hit)good=true});return good}).every(Boolean);
   if(q.t=='r')ok=norm(picked[i].map(k=>order[i][k]).join(' '))==norm(q.a);
-  s+=ok?1:0;const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
-  f.innerHTML=ok?'':`الإجابة الصحيحة:<div class="en">${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>الشرح: ${q.why}`});
+  s+=ok?1:0;if(q.t=='m')document.getElementsByName('q'+i).forEach(r=>{const l=r.parentElement;l.classList.toggle('right',order[i][r.value]==q.a);l.classList.toggle('wrong',r.checked&&order[i][r.value]!=q.a)});const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
+  f.innerHTML=ok?'':`الإجابة الصحيحة:<div ${sub===3?'':'class="en"'}>${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>الشرح: ${q.why}`});
  $('#score').textContent=`نتيجتك: ${s} من ${quiz.length}`;$('#score').scrollIntoView({block:'center'})}
 home();
 </script>
