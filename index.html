@@ -57,6 +57,8 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 .ex{border-bottom:1px solid #8886;padding:8px 0 14px;break-inside:avoid}
 .orb{display:inline-block;margin:0 10px}.orb>span{display:flex}.orb i{display:block;min-width:36px;font-style:normal;border:2px solid currentColor;margin-inline-start:-2px}
 .lewis{display:inline-block;line-height:1.1;font-size:1.5rem}
+.svg-wrap{margin:14px auto;max-width:560px;text-align:center}
+.svg-wrap svg{width:100%;height:auto;border:1px solid #cdd8ea;border-radius:10px;background:#fff}
 .q label{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border:1.5px solid var(--line);border-radius:10px}
 .q label:hover{border-color:#6fb3ff}
 .q label:has(input:checked){border-color:var(--hi);background:#f2c14e22}
@@ -127,7 +129,7 @@ button.main{padding:8px 20px}
   .sec-head{background:#efefef!important;color:#000!important;border:1px solid #000!important;border-inline-start:5px solid #000!important}
   td,th{border:1px solid #000!important;color:#000!important}
   th{background:#efefef!important}
-  tr,h3{break-inside:avoid}
+  tr,h3,.svg-wrap{break-inside:avoid}
   h3{break-after:avoid}
   @page{
     margin:16mm 14mm 18mm 14mm;
@@ -259,6 +261,130 @@ const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const M$=t=>`<div class="math">${t}</div>`;
 const step=(t,b)=>`<div class="step"><strong>${t}</strong>${b}</div>`;
 const orb=(n,...b)=>`<span class="orb"><span>${b.map(x=>`<i>${x}</i>`).join('')}</span>${n}</span>`;
+
+const physStudy=[['الصفحة','المطلوب'],
+['<b>10</b>','قانون كبلر الأول'],
+['<b>11</b>','قانون كبلر الثاني'],
+['<b>13</b>','قانون الجذب الكوني'],
+['<b>25</b>','مبدأ التكافؤ'],
+['<b>32</b>','سؤال 26: سرعة القمر الاصطناعي'],
+['<b>33</b>','سؤال 41: قوة الجاذبية'],
+['<b>38</b>','الإزاحة الزاوية'],
+['<b>41</b>','التردد الزاوي'],
+['<b>43</b>','العزم'],
+['<b>47</b>','مركز الكتلة'],
+['<b>49</b>','شرطا الاتزان الميكانيكي'],
+['<b>52</b>','القوة الطاردة المركزية'],
+['<b>60</b>','السؤالان 32 و33'],
+['<b>62</b>','سؤال 60: العزم'],
+['<b>75</b>','النظام المغلق والمعزول'],
+['<b>87</b>','الدفع والزخم'],
+['<b>99</b>','نظرية الشغل - الطاقة'],
+['<b>105</b>','القدرة، الواط والحصان الميكانيكي'],
+['<b>109</b>','الآلة'],
+['<b>112</b>','الآلة المركبة'],
+['<b>121</b>','مراجعة: القدرة'],
+['<b>123</b>','سؤال 60: الشغل والقدرة'],
+['<b>141</b>','الطاقة الميكانيكية'],
+['<b>155</b>','الطاقة وأنواع التصادم'],
+['<b>169</b>','مقاييس درجة الحرارة (الشكل 6-6)'],
+['<b>170</b>','طرق انتقال الحرارة']];
+
+const tempSVG=`<div class="svg-wrap">
+<svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مقاييس درجة الحرارة: الكلفن والسلسيوس والفهرنهايت">
+  <rect x="0" y="0" width="560" height="280" fill="#fbfcfe"/>
+  <text x="280" y="24" text-anchor="middle" font-family="Tajawal,Tahoma,sans-serif" font-size="14" font-weight="800" fill="#173a5e">مقارنة مقاييس درجة الحرارة (الكلفن - السلسيوس - الفهرنهايت)</text>
+  <line x1="70" y1="68" x2="490" y2="68" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <line x1="70" y1="148" x2="490" y2="148" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <line x1="70" y1="228" x2="490" y2="228" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <text x="545" y="73" text-anchor="end" font-family="Tajawal,Tahoma,sans-serif" font-size="12" font-weight="800" fill="#0f766e">غليان الماء</text>
+  <text x="545" y="153" text-anchor="end" font-family="Tajawal,Tahoma,sans-serif" font-size="12" font-weight="800" fill="#1d3a66">تجمد الماء</text>
+  <text x="545" y="233" text-anchor="end" font-family="Tajawal,Tahoma,sans-serif" font-size="12" font-weight="800" fill="#991b1b">الصفر المطلق</text>
+  <text x="145" y="48" text-anchor="middle" font-family="Tajawal,Tahoma,sans-serif" font-size="13" font-weight="800" fill="#173a5e">K (كلفن)</text>
+  <rect x="137" y="56" width="16" height="190" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <rect x="141" y="148" width="8" height="94" rx="4" fill="#dc2626"/>
+  <circle cx="145" cy="248" r="13" fill="#dc2626" stroke="#334155" stroke-width="1.5"/>
+  <text x="128" y="72" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#0f766e">373.15</text>
+  <text x="128" y="152" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#1d3a66">273.15</text>
+  <text x="128" y="232" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#991b1b">0.00</text>
+  <text x="275" y="48" text-anchor="middle" font-family="Tajawal,Tahoma,sans-serif" font-size="13" font-weight="800" fill="#173a5e">°C (سلسيوس)</text>
+  <rect x="267" y="56" width="16" height="190" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <rect x="271" y="148" width="8" height="94" rx="4" fill="#dc2626"/>
+  <circle cx="275" cy="248" r="13" fill="#dc2626" stroke="#334155" stroke-width="1.5"/>
+  <text x="258" y="72" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#0f766e">100.00</text>
+  <text x="258" y="152" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#1d3a66">0.00</text>
+  <text x="258" y="232" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#991b1b">-273.15</text>
+  <text x="405" y="48" text-anchor="middle" font-family="Tajawal,Tahoma,sans-serif" font-size="13" font-weight="800" fill="#173a5e">°F (فهرنهايت)</text>
+  <rect x="397" y="56" width="16" height="190" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <rect x="401" y="148" width="8" height="94" rx="4" fill="#dc2626"/>
+  <circle cx="405" cy="248" r="13" fill="#dc2626" stroke="#334155" stroke-width="1.5"/>
+  <text x="388" y="72" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#0f766e">212.00</text>
+  <text x="388" y="152" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#1d3a66">32.00</text>
+  <text x="388" y="232" text-anchor="end" font-family="Tahoma,sans-serif" font-size="12" font-weight="bold" fill="#991b1b">-459.67</text>
+</svg>
+</div>`;
+
+const physTerms=[
+['قانون كبلر الأول','مدارات الكواكب إهليلجية، وتكون الشمس في إحدى البؤرتين.'],
+['قانون كبلر الثاني','الخط الوهمي من الشمس إلى الكوكب يمسح مساحات متساوية في أزمنة متساوية.'],
+['قانون الجذب الكوني','الأجسام تجذب أجساماً أخرى بقوة تتناسب طردياً مع حاصل ضرب كتلها، وعكسياً مع مربع المسافة بين مراكزها.'],
+['مبدأ التكافؤ','كتلة القصور وكتلة الجاذبية متساويتان من حيث المقدار.'],
+['الإزاحة الزاوية','التغير في الزاوية في أثناء دوران الجسم.'],
+['التردد الزاوي','عدد الدورات الكاملة التي يدورها الجسم في الثانية الواحدة.'],
+['العزم','مقياس لمقدرة القوة على إحداث الدوران، ومقداره يساوي حاصل ضرب القوة في طول ذراعها.'],
+['مركز الكتلة','نقطة في الجسم تتحرك بالطريقة نفسها التي يتحرك بها الجسيم النقطي.'],
+['القدرة','الشغل المبذول مقسوماً على الزمن اللازم لبذله.'],
+['الآلة المركبة','الآلة التي تتكون من آلتين بسيطتين أو أكثر ترتبطان معاً.'],
+['النظام المغلق','النظام الذي لا يكتسب كتلة ولا يفقدها.'],
+['النظام المعزول','النظام الذي تكون محصلة القوى الخارجية عليه تساوي صفراً.'],
+['الطاقة الميكانيكية','مجموع الطاقة الحركية وطاقة الوضع الجاذبية للنظام.']];
+const pm=(p,q,o,why)=>({t:'m',p,q,o,a:o[0],why:why||o[0]});
+const tf=(q,a,why)=>({t:'m',p:'صح أو خطأ',q,o:['صح','خطأ'],a,why});
+const physQuiz=[
+...physTerms.map(([t,d])=>({t:'f',p:'المصطلح العلمي',q:d,a:t,alt:[],why:'المصطلح الصحيح هو: '+t})),
+pm('ص 32 - سؤال 26','يدور قمر اصطناعي حول الأرض. ما العوامل التي تعتمد عليها سرعته؟',['البعد عن الأرض وكتلة الأرض','كتلة القمر الاصطناعي فقط','كتلة القمر الاصطناعي وشكله']),
+pm('ص 38','الإزاحة الزاوية لجسم يدور دورة كاملة تساوي:',['6.28 rad','3.14 rad','1.57 rad'],'2π = 2 × 3.14 = 6.28 rad'),
+pm('ص 60 - سؤال 32','يدور إطار دراجة هوائية بمعدل ثابت 25 rev/min. هل تقل سرعته الزاوية المتجهة أم تزداد أم تبقى ثابتة؟',['تبقى ثابتة','تزداد','تقل']),
+pm('ص 60 - سؤال 33','يدور إطار لعبة بمعدل ثابت 5 rev/min. هل تسارعه الزاوي موجب أم سالب أم صفر؟',['صفر','موجب','سالب']),
+pm('ص 99','إذا بُذل شغل على جسم ما فإن الذي يتغير هو:',['طاقة حركته','كتلته','حجمه'],'W = ΔKE'),
+pm('ص 105','<bdi dir="ltr">1 hp (<bdi>حصان</bdi>)</bdi> يساوي:',['<bdi dir="ltr">746 W (<bdi>واط</bdi>)</bdi>','<bdi dir="ltr">100 W (<bdi>واط</bdi>)</bdi>','<bdi dir="ltr">1000 W (<bdi>واط</bdi>)</bdi>']),
+pm('ص 109','تؤدي الآلة إلى تخفيف الحمل، وذلك بتغيير:',['مقدار القوة أو اتجاهها','مقدار الشغل الناتج','كتلة الحمل']),
+tf('تشعر بأنك تُدفع إلى الخارج عندما تكون في سيارة تتحرك على مسار دائري، وهي قوة ظاهرية غير حقيقية.','صح','ص 52: القوة الطاردة المركزية قوة ظاهرية'),
+tf('الدفع على جسم ما يساوي التغير في زخمه.','صح','ص 87'),
+tf('يكون الزخم محفوظاً في النظام المغلق والمعزول.','صح','ص 87'),
+tf('زخم قطرة ماء ساقطة أكبر من زخم شاحنة ساكنة.','صح','الشاحنة الساكنة زخمها صفر'),
+tf('تتناسب الطاقة الحركية لجسم طردياً مع كتلته ومربع سرعته.','صح','ص 155'),
+tf('يمكن أن تكون الطاقة الحركية خطية أو دورانية.','صح','ص 155'),
+tf('عند مستوى الإسناد تكون طاقة الوضع أكبر ما يمكن.','خطأ','طاقة وضع الجاذبية عند مستوى الإسناد تساوي صفراً'),
+tf('التصادم العديم المرونة: الطاقة الحركية بعده أقل منها قبله.','صح','ص 155'),
+tf('التصادم المرن: الطاقة الحركية قبله مساوية لما بعده.','صح','ص 155')];
+const physEssay=[
+['سؤال 41: إذا كان البعد بين مركزي كرتين 2.0 m، وكانت كتلة إحداهما 8.0 kg وكتلة الأخرى 6.0 kg، فما قوة الجاذبية بينهما؟',M$(`F = G ${FR('m₁ m₂','r²')} = 6.67 × 10⁻¹¹ × ${FR('8.0 × 6.0','(2.0)²')} = <em>8.0 × 10⁻¹⁰ N</em>`)],
+['سؤال 60: ما مقدار العزم المؤثر في برغي والناتج عن قوة مقدارها 15 N تؤثر عمودياً في مفتاح شد طوله 25 cm؟',M$('τ = F r = 15 N × 0.25 m = <em>3.75 N·m</em>')],
+['سؤال 60: تستخدم قوة مقدارها 300.0 N لدفع جسم كتلته 145 kg أفقياً مسافة 30.0 m خلال 3.00 s. (a) احسب مقدار الشغل المبذول على الجسم. (b) احسب مقدار القدرة المتولدة.',M$('W = F d = 300.0 × 30.0 = <em>9.00 × 10³ J</em>')+M$(`P = ${FR('W','t')} = ${FR('9000','3.00')} = <em>3.00 × 10³ W</em>`)],
+['اذكر طرق انتقال الحرارة من جسم إلى جسم آخر.','التوصيل الحراري، والحمل الحراري، والإشعاع الحراري.'],
+['اكتب درجات غليان الماء وتجمده والصفر المطلق بالكلفن والسلسيوس والفهرنهايت.','الغليان: 373.15 K ، 100.00 °C ، 212.00 °F<br>التجمد: 273.15 K ، 0.00 °C ، 32.00 °F<br>الصفر المطلق: 0.00 K ، -273.15 °C ، -459.67 °F']];
+const num=(rows,head)=>T([['#',...head],...rows.map((r,i)=>[String(i+1),...r])]);
+const physSummary=[
+['أولاً: المصطلح العلمي',num(physTerms.map(([t,d])=>[`<b>${t}</b>`,d]),['المصطلح','التعريف'])],
+['ثانياً: الاختيار من متعدد',num(physQuiz.filter(q=>q.t=='m'&&q.p!='صح أو خطأ').map(q=>[q.q,`<b><bdi>${q.a}</bdi></b>`]),['السؤال','الإجابة'])],
+['ثالثاً: صح أو خطأ',num(physQuiz.filter(q=>q.p=='صح أو خطأ').map(q=>[q.q,`<b>${q.a}</b>`]),['العبارة','الإجابة'])],
+['رابعاً: القوانين',T([['القانون','الصيغة'],
+['قانون الجذب الكوني',M$(`F = G ${FR('m₁ m₂','r²')}`)],
+['التردد الزاوي',M$(`f = ${FR('ω','2π')}`)],
+['العزم',M$('τ = F r')],
+['الاتزان الانتقالي',M$('ΣF = 0')],
+['الاتزان الدوراني',M$('Στ = 0')],
+['نظرية الشغل - الطاقة',M$('W = ΔKE')],
+['الشغل',M$('W = F d')],
+['القدرة',M$(`P = ${FR('W','t')}`)],
+['الحصان الميكانيكي','<b><bdi dir="ltr">1 hp (<bdi>حصان</bdi>) = 746 W (<bdi>واط</bdi>)</bdi></b>'],
+['الطاقة الميكانيكية',M$('E = KE + PE')]])+'<p>يساوي الواط الواحد انتقال طاقة مقدارها 1 J خلال فترة زمنية مقدارها 1 s.</p>'],
+['خامساً: المسائل والأسئلة المقالية',physEssay.slice(0,3).map(([q,a])=>`<div class="ex"><p><strong>${q}</strong></p>${a}</div>`).join('')],
+['سادساً: مقاييس درجة الحرارة (ص 169)',T([['النقطة','الكلفن K','السلسيوس °C','الفهرنهايت °F'],['غليان الماء','373.15','100.00','212.00'],['تجمد الماء','273.15','0.00','32.00'],['الصفر المطلق','0.00','-273.15','-459.67']])+tempSVG],
+['سابعاً: طرق انتقال الحرارة (ص 170)','<ol><li>التوصيل الحراري</li><li>الحمل الحراري</li><li>الإشعاع الحراري</li></ol>']];
+const physSec=i=>{const n=physTerms.length,m=physQuiz.findIndex(q=>q.p=='صح أو خطأ');return i===0?'<div class="sec-head">أولاً: المصطلح العلمي</div>':i===n?'<div class="sec-head">ثانياً: الاختيار من متعدد</div>':i===m?'<div class="sec-head">ثالثاً: صح أو خطأ</div>':''};
+
 const chemStudy=[['القسم','المحتوى','عدد الأسئلة'],
 ['أولاً: الاختيار من متعدد','الموجات، الروابط، التغيرات الفيزيائية، الغازات، الجدول الدوري، حالات المادة','20 سؤال'],
 ['ثانياً: المصطلح العلمي','الرنين، التدفق، طاقة التأين، المادة الصلبة البلورية، القاعدة الثمانية، الميل الإلكتروني','6 مصطلحات'],
@@ -386,9 +512,20 @@ function buildChemQuizPaper(sol){
  ]);
 }
 
+function buildPhysQuizPaper(sol){
+ return paper(`اختبار الفيزياء${sol?' (مع الحل)':''}`,[
+  ['الأسئلة',`<div class="need">المصطلحات: ${shuffle(physTerms.map(x=>x[0])).join('، ')}</div>`+physQuiz.map((q,i)=>physSec(i)+`<div class="pq"><b>${i+1}.</b> ${q.q}`+(q.t=='f'?(sol?`<div class="ans-box">${q.a}</div>`:'<div class="line"></div>'):q.o.map(o=>`<div class="opt-line${sol&&o==q.a?' opt-correct':''}">${sol&&o==q.a?'[ ✓ ] ':'[   ] '}${o}</div>`).join(''))+`</div>`).join('')],
+  ['رابعاً: المسائل والأسئلة المقالية',physEssay.map(([q,a])=>`<div class="pq"><b>${q}</b>`+(sol?`<div>${a}</div>`:'<div class="line"></div>'.repeat(3))+`</div>`).join('')]
+ ]);
+}
+
 function pdf(kind){
  let h='';
- if(sub===3){
+ if(sub===2){
+  if(kind=='t'||kind=='all')h+=paper('تحديد الفيزياء',[['المقرر',T(physStudy)]]);
+  if(kind=='s'||kind=='all')h+=paper('ملخص الفيزياء',physSummary,kind=='all'?'page-break':'');
+  if(kind=='qb'||kind=='qs')h=buildPhysQuizPaper(kind=='qs');
+ }else if(sub===3){
   if(kind=='t'||kind=='all')h+=paper('تحديد الكيمياء (كيمياء 2-1)',[['المقرر',T(chemStudy)]]);
   if(kind=='s'||kind=='all')h+=paper('ملخص الكيمياء (كيمياء 2-1)',chemSummary,kind=='all'?'page-break':'');
   if(kind=='qb'||kind=='qs')h=buildChemQuizPaper(kind=='qs');
@@ -405,16 +542,21 @@ function pdf(kind){
 }
 onafterprint=()=>document.body.classList.remove('printing');
 
-function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i===0||i===3?'التلخيص والاختبار جاهز':'التلخيص والاختبار لم يجهز بعد'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
+function home(){sub=null;app.innerHTML=`<h1>منصة المذاكرة للاختبارات النهائية</h1><div>اختر المادة للبدء</div><div class="grid">${subjects.map((s,i)=>`<button style="--c:${s[2]}" onclick="openSub(${i})"><i>${s[1]}</i><b>${s[0]}</b><span>${i===0||i===2||i===3?'التلخيص والاختبار جاهز':'التلخيص والاختبار لم يجهز بعد'}</span></button>`).join('')}</div><div class="copy">${COPY}</div>`;scrollTo(0,0)}
 function openSub(i){sub=i;tab=0;view()}
 function setTab(i){tab=i;view()}
 function view(){
- const hasContent=sub===0||sub===3;
+ const hasContent=sub===0||sub===2||sub===3;
  app.innerHTML=`<div class="bar"><button onclick="home()">المواد الدراسية</button>${hasContent&&tab<2?`<span><button class="main" onclick="pdf('${tab?'s':'t'}')">PDF ${tab?'الملخص':'التحديد'}</button> <button onclick="pdf('all')">PDF التحديد والملخص</button></span>`:''}</div><h1>${subjects[sub][0]}</h1><div class="tabs">${['التحديد','الملخص','الاختبار التفاعلي'].map((n,i)=>`<button class="${i==tab?'on':''}" onclick="setTab(${i})">${n}</button>`).join('')}</div><div id="c"></div><div class="copy">${COPY}</div>`;
  const c=$('#c'),name=subjects[sub][0];
  if(sub===0){
   if(tab==2)return startQuiz();
   c.innerHTML=tab?paper('ملخص اللغة الإنجليزية',summary):paper('تحديد اللغة الإنجليزية',[['المقرر <bdi>English</bdi>',T(study)]]);
+  return;
+ }
+ if(sub===2){
+  if(tab==2)return startPhysQuiz();
+  c.innerHTML=tab?paper('ملخص الفيزياء',physSummary):paper('تحديد الفيزياء',[['المقرر',T(physStudy)]]);
   return;
  }
  if(sub===3){
@@ -436,6 +578,15 @@ function startQuiz(){
   return `${hdr}<div class="q" id="box${i}"><b>${i+1}. <bdi>${q.p}</bdi></b><div ${/^[\u0600-\u06FF]/.test(q.q)?'dir="rtl"':'class="en"'}>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+`<div class="q"><b>التعبير</b><p>${topics}</p><textarea rows="8" dir="ltr" placeholder="Write here..."></textarea><div>التعبير ما يتصحح تلقائياً.</div></div><div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين إجابات هذا النموذج؟')){startQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
  quiz.forEach((q,i)=>{if(q.t=='r'){picked[i]=[];chips(i)}});
 }
+function startPhysQuiz(){
+ picked={};quiz=physQuiz;order=quiz.map(q=>q.t=='m'?shuffle(q.o):null);
+ const names=physTerms.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'ar'));
+ const bankBox=`<div class="wbank"><strong>المصطلحات</strong><p>اضغط على الخانة ثم اضغط المصطلح.</p><div>${names.map(t=>`<button type="button" onclick="putTerm(this.textContent)">${t}</button>`).join('')}</div></div>`;
+ $('#c').innerHTML=`<div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button class="main" onclick="pdf('qs')">PDF مع الحل</button></span></div>`+quiz.map((q,i)=>{
+  const b=q.t=='f'?`<input id="q${i}" class="term" style="direction:rtl" autocomplete="off" placeholder="ضع المصطلح هنا" onfocus="lastTerm=this" oninput="markTerms()">`:order[i].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <bdi>${o}</bdi></label>`).join('');
+  return physSec(i)+(i===0?bankBox:'')+`<div class="q" id="box${i}"><b>${i+1}. ${q.p}</b><div>${q.q}</div>${b}<div class="fb" hidden></div></div>`;
+ }).join('')+'<div class="sec-head">رابعاً: المسائل والأسئلة المقالية (لا تُصحح تلقائياً)</div>'+physEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><details><summary style="cursor:pointer;color:var(--hi)">عرض الحل النموذجي</summary>${a}</details></div>`).join('')+`<div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="startPhysQuiz();scrollTo(0,0)">إعادة الاختبار</button>`;
+}
 function startChemQuiz(){
  picked={};quiz=chemQuiz;order=quiz.map(q=>q.t=='m'?shuffle(q.o):null);
  $('#c').innerHTML=`<div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button class="main" onclick="pdf('qs')">PDF مع الحل</button></span></div>`+quiz.map((q,i)=>{let b='';
@@ -455,7 +606,7 @@ function check(){let s=0;
   if(q.t=='o')ok=q.a.map((a,k)=>{let good=false;document.getElementsByName(`q${i}_${k}`).forEach(r=>{const hit=q.opts[r.value]==a,l=r.parentElement;l.classList.toggle('right',hit);l.classList.toggle('wrong',r.checked&&!hit);if(r.checked&&hit)good=true});return good}).every(Boolean);
   if(q.t=='r')ok=norm(picked[i].map(k=>order[i][k]).join(' '))==norm(q.a);
   s+=ok?1:0;if(q.t=='m')document.getElementsByName('q'+i).forEach(r=>{const l=r.parentElement;l.classList.toggle('right',order[i][r.value]==q.a);l.classList.toggle('wrong',r.checked&&order[i][r.value]!=q.a)});const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
-  f.innerHTML=ok?'':`الإجابة الصحيحة:<div ${sub===3?'':'class="en"'}>${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>الشرح: ${q.why}`});
+  f.innerHTML=ok?'':`الإجابة الصحيحة:<div ${sub===2||sub===3?'':'class="en"'}>${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>${q.p=='صح أو خطأ'?'':'الشرح: '+q.why}`});
  $('#score').textContent=`نتيجتك: ${s} من ${quiz.length}`;$('#score').scrollIntoView({block:'center'})}
 home();
 </script>
