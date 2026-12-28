@@ -49,14 +49,26 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 .ans-box{margin-top:6px;padding:5px 10px;border:1.5px solid #000;border-radius:6px;background:#f0f0f0;color:#000;font-weight:800;display:inline-block}
 .opt-line{padding:3px 6px;margin:2px 0;border-radius:4px}
 .opt-correct{border:1.5px solid #000;background:#ececec;color:#000;font-weight:800}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
-.fr>span{padding:0 8px}.fr>span+span{border-top:2px solid currentColor}
-.mtx{display:inline-table;vertical-align:middle;border-collapse:collapse;border-left:2px solid currentColor;border-right:2px solid currentColor;margin:0 5px;direction:ltr;unicode-bidi:isolate}
-.mtx td{border:0!important;padding:1px 7px!important;text-align:center!important;line-height:1.35}
-.det{display:inline-table;vertical-align:middle;border-collapse:collapse;border-left:2px solid currentColor;border-right:2px solid currentColor;margin:0 5px;direction:ltr;unicode-bidi:isolate}
-.det td{border:0!important;padding:1px 7px!important;text-align:center!important;line-height:1.35}
-.math{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.15rem;margin:8px 0;overflow-x:auto}
-.math em{white-space:nowrap;display:inline-block;font-style:normal;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:1px 8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span{padding:0 5px}.fr>span+span{border-top:1.5px solid currentColor}
+/* الجذور مع خط علوي متصل */
+.rad{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px;line-height:1.15}
+.rad>.idx{font-size:.62em;line-height:1;align-self:flex-start;margin-right:-2px;margin-top:-1px;font-weight:700}
+.rad>.sym{font-size:1.15em;line-height:1;display:flex;align-items:center;padding-right:1px;font-weight:700}
+.rad>.body{border-top:1.8px solid currentColor;padding:1px 4px 0 2px;display:inline-flex;align-items:center}
+/* القيمة المطلقة */
+.abs{display:inline-block;border-left:1.8px solid currentColor;border-right:1.8px solid currentColor;padding:0 4px;margin:0 2px;line-height:1.15;direction:ltr;unicode-bidi:isolate}
+/* المصفوفات والمحددات — خطوط قريبة وملاصقة للأرقام */
+.mtx,.det{display:inline-table;width:auto!important;vertical-align:middle;border-collapse:collapse;margin:0 3px;direction:ltr;unicode-bidi:isolate}
+.mtx{border-left:2px solid currentColor;border-right:2px solid currentColor;border-top:0;border-bottom:0;position:relative}
+.det{border-left:1.8px solid currentColor;border-right:1.8px solid currentColor}
+.mtx td,.det td{border:0!important;padding:1px 4px!important;text-align:center!important;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mtx tr:first-child td:first-child{border-top:1.8px solid currentColor!important}
+.mtx tr:last-child td:first-child{border-bottom:1.8px solid currentColor!important}
+.mtx tr:first-child td:last-child{border-top:1.8px solid currentColor!important}
+.mtx tr:last-child td:last-child{border-bottom:1.8px solid currentColor!important}
+.math{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.1rem;margin:6px 0;overflow-x:auto;line-height:1.7}
+.math em{white-space:nowrap;display:inline-block;font-style:normal;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:1px 7px;vertical-align:middle}
 .step{margin:10px 0;padding-inline-start:12px;border-inline-start:3px solid #3b78c4}.step strong{display:block;font-weight:500}
 .ex{border-bottom:1px solid #8886;padding:8px 0 14px;break-inside:avoid}
 .orb{display:inline-block;margin:0 10px}.orb>span{display:flex}.orb i{display:block;min-width:36px;font-style:normal;border:2px solid currentColor;margin-inline-start:-2px}
@@ -97,7 +109,7 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
  button{min-height:44px}
  .q{padding:12px}
  .chips button{max-width:100%;text-align:left}
- .fr{margin:0 2px}.fr>span{padding:0 3px}.math{font-size:.92rem}
+ .fr{margin:0 2px}.fr>span{padding:0 3px}.math{font-size:.95rem}
  .grid{grid-template-columns:1fr 1fr;gap:10px}.grid button{padding:14px 10px;min-height:0}.grid b{font-size:1.05rem}.grid span{display:block;font-size:.8rem;line-height:1.5}
 }
 :root{--bg:#0f1f2e;--card:#172b3f;--line:#2c4760;--mu:#a9bdd0;--hi:#ffd166}
@@ -160,6 +172,8 @@ const T=(rows,cls='')=>{
 };
 const MTX=rows=>`<table class="mtx">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
 const DET=rows=>`<table class="det">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const RAD=(x,n='')=>`<span class="rad">${n?`<span class="idx">${n}</span>`:''}<span class="sym">√</span><span class="body">${x}</span></span>`;
+const ABS=x=>`<span class="abs">${x}</span>`;
 const subjects=[['اللغة الإنجليزية','Aa','#6fb3ff'],['الرياضيات','∑','#f2c14e'],['الفيزياء','⚛','#c79bff'],['الكيمياء','⚗','#4fd1a5'],['الأحياء','🧬','#a3d65c'],['اللغة العربية','ض','#ff8f7a']];
 
 const study=[['الصفحة','الموضوع','المطلوب'],
@@ -274,9 +288,9 @@ const mathStudy=[['القسم','المحتوى','عدد الأسئلة'],
 ['السؤال الثالث: الأسئلة المقالية','تبسيط العبارات، ضرب المصفوفات، حل معادلة جذرية والتحقق، تعويض في دالة، طرح وضرب مصفوفة، النظير الضربي، ضرب عددين مركبين، قسمة تركيبية، الدالة العكسية','10 أسئلة']];
 
 const mathMCQ=[
-['أي المجموعات التالية ينتمي إليها العدد <bdi dir="ltr">-√49</bdi> ؟','الصحيحة والنسبية والحقيقية',['الطبيعية','الكلية','غير النسبية']],
+[`أي المجموعات التالية ينتمي إليها العدد <bdi dir="ltr">−${RAD('49')}</bdi> ؟`,'الصحيحة والنسبية والحقيقية',['الطبيعية','الكلية','غير النسبية']],
 ['ما الخاصية الموضحة في العبارة الرياضية <bdi dir="ltr">3(x + 4) = 3x + 12</bdi> ؟','التوزيع',['التجميعية','الإبدالية','النظير']],
-['ما هو النظير الضربي للعدد <bdi dir="ltr">-2/5</bdi> ؟','<bdi dir="ltr">-5/2</bdi>',['<bdi dir="ltr">2/5</bdi>','<bdi dir="ltr">5/2</bdi>','1']],
+[`ما هو النظير الضربي للعدد <bdi dir="ltr">−${FR(2,5)}</bdi> ؟`,`<bdi dir="ltr">−${FR(5,2)}</bdi>`,[`<bdi dir="ltr">${FR(2,5)}</bdi>`,`<bdi dir="ltr">${FR(5,2)}</bdi>`,'1']],
 ['إذا كانت <bdi dir="ltr">f(x) = 2x² − 3</bdi> ، فما قيمة <bdi dir="ltr">f(3)</bdi> ؟','15',['9','18','21']],
 ['عند تمثيل المتباينة <bdi dir="ltr">y ≤ 2x − 1</bdi> بيانياً، يكون الحد عبارة عن:','خط متصل',['خط متقطع','خط رأسي','نقطة منفصلة']],
 ['إذا كانت المصفوفة A من الرتبة <bdi dir="ltr">3 × 2</bdi> والمصفوفة B من الرتبة <bdi dir="ltr">2 × 3</bdi> ، فإن رتبة AB هي:','<bdi dir="ltr">3 × 3</bdi>',['<bdi dir="ltr">2 × 2</bdi>','<bdi dir="ltr">3 × 2</bdi>','غير معرفة']],
@@ -284,20 +298,20 @@ const mathMCQ=[
 ['قيمة الوحدة التخيلية <bdi dir="ltr">i²</bdi> تساوي:','-1',['1','<bdi dir="ltr">i</bdi>','<bdi dir="ltr">-i</bdi>']],
 ['إذا كانت قيمة المميز <bdi dir="ltr">b² − 4ac = 0</bdi> لمعادلة تربيعية، فإن لها:','جذراً حقيقياً واحداً مكرراً',['جذرين حقيقيين مختلفين','جذرين مركبين','لا يوجد حل']],
 ['درجة كثيرة الحدود <bdi dir="ltr">4x³ − 2x⁵ + 7x − 1</bdi> هي:','5',['3','4','1']],
-['مجال دالة الجذر التربيعي <bdi dir="ltr">f(x) = √(x − 5)</bdi> هو:','<bdi dir="ltr">x ≥ 5</bdi>',['<bdi dir="ltr">x > 5</bdi>','<bdi dir="ltr">x ≤ 5</bdi>','<bdi dir="ltr">x < 0</bdi>']],
-['النظير الجمعي للعدد 2 هو:','-2',['2','<bdi dir="ltr">1/2</bdi>','<bdi dir="ltr">-1/2</bdi>']],
+[`مجال دالة الجذر التربيعي <bdi dir="ltr">f(x) = ${RAD('x − 5')}</bdi> هو:`,'<bdi dir="ltr">x ≥ 5</bdi>',['<bdi dir="ltr">x > 5</bdi>','<bdi dir="ltr">x ≤ 5</bdi>','<bdi dir="ltr">x < 0</bdi>']],
+['النظير الجمعي للعدد 2 هو:','-2',['2',`<bdi dir="ltr">${FR(1,2)}</bdi>`,`<bdi dir="ltr">−${FR(1,2)}</bdi>`]],
 ['أي العلاقات التالية تمثل دالة؟','<bdi dir="ltr">{(1,4), (2,4), (3,5)}</bdi>',['<bdi dir="ltr">{(1,2), (1,3)}</bdi>','<bdi dir="ltr">{(2,3), (2,5)}</bdi>','لا شيء مما سبق']],
-['مدى دالة القيمة المطلقة <bdi dir="ltr">f(x) = |x| − 2</bdi> هو:','<bdi dir="ltr">f(x) ≥ -2</bdi>',['<bdi dir="ltr">f(x) ≥ 0</bdi>','<bdi dir="ltr">f(x) ≤ -2</bdi>','R']],
+[`مدى دالة القيمة المطلقة <bdi dir="ltr">f(x) = ${ABS('x')} − 2</bdi> هو:`,'<bdi dir="ltr">f(x) ≥ -2</bdi>',['<bdi dir="ltr">f(x) ≥ 0</bdi>','<bdi dir="ltr">f(x) ≤ -2</bdi>','R']],
 ['في التمثيل البياني للمتباينة <bdi dir="ltr">y > 2x + 3</bdi> يكون الحد:','متقطعاً',['متصلاً','أفقياً','رأسياً']],
 ['أي النقاط التالية تقع في منطقة حل المتباينة <bdi dir="ltr">x + 2y ≤ 6</bdi> ؟','(1, 2)',['(5, 2)','(4, 3)','(6, 1)']],
 ['في البرمجة الخطية، القيم العظمى والصغرى لدالة الهدف تقع عند:','رؤوس منطقة الحل',['نقطة الأصل','منتصف الأضلاع','خارج المنطقة']],
 [`رتبة المصفوفة ${MTX([[2,5,-2],[0,3,1]])} هي:`,'<bdi dir="ltr">2 × 3</bdi>',['<bdi dir="ltr">3 × 2</bdi>','<bdi dir="ltr">2 × 2</bdi>','<bdi dir="ltr">3 × 3</bdi>']],
 [`في المصفوفة ${MTX([[4,1],[-2,7]])} قيمة العنصر <bdi dir="ltr">a₂₁</bdi> هي:`,'-2',['4','1','7']],
 [`ناتج جمع ${MTX([[5],[4]])} + ${MTX([[3],[-2]])} هو:`,MTX([[8],[2]]),[MTX([[2],[2]]),MTX([[8],[6]]),'غير ممكن']],
-['متى لا يكون للمصفوفة المربعة <bdi dir="ltr">2 × 2</bdi> نظير ضربي؟','<bdi dir="ltr">|A| = 0</bdi>',['<bdi dir="ltr">|A| = 1</bdi>','<bdi dir="ltr">|A| > 0</bdi>','<bdi dir="ltr">|A| < 0</bdi>']],
+['متى لا يكون للمصفوفة المربعة <bdi dir="ltr">2 × 2</bdi> نظير ضربي؟',`<bdi dir="ltr">${ABS('A')} = 0</bdi>`,[`<bdi dir="ltr">${ABS('A')} = 1</bdi>`,`<bdi dir="ltr">${ABS('A')} > 0</bdi>`,`<bdi dir="ltr">${ABS('A')} < 0</bdi>`]],
 ['مصفوفة الوحدة <bdi dir="ltr">I</bdi> من الرتبة <bdi dir="ltr">2 × 2</bdi> هي:',MTX([[1,0],[0,1]]),[MTX([[0,1],[1,0]]),MTX([[1,1],[1,1]]),MTX([[1,0],[0,0]])]],
 [`إذا كانت <bdi dir="ltr">A = ${MTX([[2,4],[-1,3]])}</bdi> ، فإن <bdi dir="ltr">2A</bdi> تساوي:`,MTX([[4,8],[-2,6]]),[MTX([[4,4],[-1,3]]),MTX([[4,8],[-1,6]]),MTX([[2,8],[-2,3]])]],
-['تبسيط العدد <bdi dir="ltr">√-49</bdi> هو:','<bdi dir="ltr">7i</bdi>',['-7','7','<bdi dir="ltr">-7i</bdi>']],
+[`تبسيط العدد <bdi dir="ltr">${RAD('−49')}</bdi> هو:`,'<bdi dir="ltr">7i</bdi>',['-7','7','<bdi dir="ltr">-7i</bdi>']],
 ['مرافق العدد المركب <bdi dir="ltr">5 − 3i</bdi> هو:','<bdi dir="ltr">5 + 3i</bdi>',['<bdi dir="ltr">-5 + 3i</bdi>','<bdi dir="ltr">-5 − 3i</bdi>','<bdi dir="ltr">3 − 5i</bdi>']],
 ['إذا كان المميز سالباً، فإن جذري المعادلة التربيعية هما:','مركبان مترافقان',['حقيقيان مختلفان','حقيقي مكرر','غير نسبيين']],
 ['تبسيط العبارة <bdi dir="ltr">(3x²y)²</bdi> هو:','<bdi dir="ltr">9x⁴y²</bdi>',['<bdi dir="ltr">3x⁴y²</bdi>','<bdi dir="ltr">6x⁴y²</bdi>','<bdi dir="ltr">9x²y²</bdi>']],
@@ -305,10 +319,10 @@ const mathMCQ=[
 ['إذا كان باقي قسمة <bdi dir="ltr">p(x)</bdi> على <bdi dir="ltr">(x − c)</bdi> صفراً، فإن <bdi dir="ltr">(x − c)</bdi> :','عامل من عواملها',['معامل رئيس','عدد تخيلي','دالة عكسية']],
 ['تحليل <bdi dir="ltr">x³ − 27</bdi> هو:','<bdi dir="ltr">(x − 3)(x² + 3x + 9)</bdi>',['<bdi dir="ltr">(x + 3)(x² − 3x + 9)</bdi>','<bdi dir="ltr">(x − 3)(x² − 3x + 9)</bdi>','<bdi dir="ltr">(x − 3)³</bdi>']],
 ['إذا كانت <bdi dir="ltr">f(x) = x + 3</bdi> و <bdi dir="ltr">g(x) = 2x</bdi> ، فإن <bdi dir="ltr">(f ∘ g)(x)</bdi> تساوي:','<bdi dir="ltr">2x + 3</bdi>',['<bdi dir="ltr">2x + 6</bdi>','<bdi dir="ltr">3x + 3</bdi>','<bdi dir="ltr">2x² + 6x</bdi>']],
-['الدالة العكسية للدالة <bdi dir="ltr">f(x) = x − 7</bdi> هي:','<bdi dir="ltr">x + 7</bdi>',['<bdi dir="ltr">7 − x</bdi>','<bdi dir="ltr">x / 7</bdi>','<bdi dir="ltr">7x</bdi>']],
-['مدى الدالة <bdi dir="ltr">f(x) = √x + 4</bdi> هو:','<bdi dir="ltr">f(x) ≥ 4</bdi>',['<bdi dir="ltr">f(x) ≥ 0</bdi>','<bdi dir="ltr">f(x) ≤ 4</bdi>','R']],
-['تبسيط <bdi dir="ltr">∛(-8y⁶)</bdi> هو:','<bdi dir="ltr">-2y²</bdi>',['<bdi dir="ltr">2y²</bdi>','<bdi dir="ltr">-4y²</bdi>','غير حقيقي']],
-['قيمة العبارة <bdi dir="ltr">27¹ᐟ³</bdi> تساوي:','3',['9','<bdi dir="ltr">1/3</bdi>','27']]];
+['الدالة العكسية للدالة <bdi dir="ltr">f(x) = x − 7</bdi> هي:','<bdi dir="ltr">x + 7</bdi>',['<bdi dir="ltr">7 − x</bdi>',`<bdi dir="ltr">${FR('x',7)}</bdi>`,'<bdi dir="ltr">7x</bdi>']],
+[`مدى الدالة <bdi dir="ltr">f(x) = ${RAD('x')} + 4</bdi> هو:`,'<bdi dir="ltr">f(x) ≥ 4</bdi>',['<bdi dir="ltr">f(x) ≥ 0</bdi>','<bdi dir="ltr">f(x) ≤ 4</bdi>','R']],
+[`تبسيط <bdi dir="ltr">${RAD('−8y⁶','3')}</bdi> هو:`,'<bdi dir="ltr">-2y²</bdi>',['<bdi dir="ltr">2y²</bdi>','<bdi dir="ltr">-4y²</bdi>','غير حقيقي']],
+['قيمة العبارة <bdi dir="ltr">27¹ᐟ³</bdi> تساوي:','3',['9',`<bdi dir="ltr">${FR(1,3)}</bdi>`,'27']]];
 
 const mathTF=[
 ['الصفر ينتمي لمجموعة الأعداد الكلية والصحيحة والنسبية والحقيقية.','صح'],
@@ -317,8 +331,8 @@ const mathTF=[
 ['ناتج ضرب العدد المركب في مرافقه هو دائماً عدد حقيقي غير سالب.','صح'],
 ['درجة كثيرة الحدود الثابتة غير الصفرية (مثل f(x) = 7) هي 0.','صح'],
 ['عند حل معادلة جذرية بتربيع الطرفين، يجب التحقق من صحة الحلول لاستبعاد الحلول الدخيلة.','صح'],
-['العدد √7 هو عدد نسبي.','خطأ'],
-['دالة القيمة المطلقة f(x) = |x| يكون مداها جميع الأعداد الحقيقية.','خطأ'],
+[`العدد <bdi dir="ltr">${RAD('7')}</bdi> هو عدد نسبي.`,'خطأ'],
+[`دالة القيمة المطلقة <bdi dir="ltr">f(x) = ${ABS('x')}</bdi> يكون مداها جميع الأعداد الحقيقية.`,'خطأ'],
 ['التمثيل البياني للمتباينة y ≤ 3x − 2 يكون فيه الحد خطاً متصلاً.','صح'],
 ['تتساوى مصفوفتان إذا كانتا من نفس الرتبة وكانت جميع عناصرهما المتناظرة متساوية.','صح'],
 ['يمكن جمع مصفوفة من الرتبة 3 × 2 مع مصفوفة من الرتبة 2 × 3.','خطأ'],
@@ -338,13 +352,13 @@ const mathEssay=[
  step('الخطوة 2 (تجميع الحدود المتشابهة):',M$('= (6x − 2x) + (−12y − 10y)'))+
  step('النتيجة النهائية:',M$('<em>4x − 22y</em>'))],
 [`2- أوجد ناتج ضرب المصفوفتين: ${MTX([[2,3],[1,4]])} · ${MTX([[5],[-2]])}`,
- step('الخطوة 1 (ضرب الصفوف في العمود):',M$('الصف الأول × العمود: (2·5) + (3·(-2)) = 10 − 6 = 4')+M$('الصف الثاني × العمود: (1·5) + (4·(-2)) = 5 − 8 = -3'))+
+ step('الخطوة 1 (ضرب الصفوف في العمود):',M$('الصف الأول × العمود: (2·5) + (3·(−2)) = 10 − 6 = 4')+M$('الصف الثاني × العمود: (1·5) + (4·(−2)) = 5 − 8 = −3'))+
  step('النتيجة النهائية:',M$(`${MTX([['10−6'],['5−8']])} = <em>${MTX([[4],[-3]])}</em>`))],
-['3- حل المعادلة الجذرية التالية وتحقق من صحة الحل: <bdi dir="ltr">√(2x + 3) − 3 = 0</bdi>',
- step('الخطوة 1 (عزل الجذر):',M$('√(2x + 3) = 3'))+
+[`3- حل المعادلة الجذرية التالية وتحقق من صحة الحل: <bdi dir="ltr">${RAD('2x + 3')} − 3 = 0</bdi>`,
+ step('الخطوة 1 (عزل الجذر):',M$(`${RAD('2x + 3')} = 3`))+
  step('الخطوة 2 (تربيع الطرفين):',M$('2x + 3 = 9'))+
  step('الخطوة 3 (حل المعادلة):',M$('2x = 9 − 3 ⇒ 2x = 6 ⇒ <em>x = 3</em>'))+
- step('التحقق:',M$('√(2(3) + 3) − 3 = √9 − 3 = 3 − 3 = 0 (الحل صحيح)'))],
+ step('التحقق:',M$(`${RAD('2(3) + 3')} − 3 = ${RAD('9')} − 3 = 3 − 3 = 0 (الحل صحيح)`))],
 ['4- بسّط العبارة الجبرية التالية: <bdi dir="ltr">4(2x − 3y) − 2(x + 4y)</bdi>',
  step('الخطوة 1 (خاصية التوزيع):',M$('= 8x − 12y − 2x − 8y'))+
  step('الخطوة 2 (تجميع الحدود المتشابهة):',M$('= (8x − 2x) + (−12y − 8y)'))+
@@ -354,17 +368,17 @@ const mathEssay=[
  step('الخطوة 2 (التبسيط):',M$('f(3) = 9 + 6 − 3 = <em>12</em>'))],
 [`6- أوجد ناتج العملية: ${MTX([[2,4],[2,5]])} − 2${MTX([[1,-2],[3,0]])}`,
  step('الخطوة 1 (ضرب المصفوفة الثانية في 2):',M$(`${MTX([[2,4],[2,5]])} − ${MTX([[2,-4],[6,0]])}`))+
- step('الخطوة 2 (طرح العناصر المتناظرة):',M$(`${MTX([['2−2','4−(-4)'],['2−6','5−0']])} = <em>${MTX([[0,8],[-4,5]])}</em>`))],
+ step('الخطوة 2 (طرح العناصر المتناظرة):',M$(`${MTX([['2−2','4−(−4)'],['2−6','5−0']])} = <em>${MTX([[0,8],[-4,5]])}</em>`))],
 [`7- أوجد النظير الضربي للمصفوفة: <bdi dir="ltr">A = ${MTX([[2,3],[2,5]])}</bdi>`,
- step('الخطوة 1 (إيجاد المحددة):',M$('|A| = (2·5) − (3·2) = 10 − 6 = 4'))+
+ step('الخطوة 1 (إيجاد المحددة):',M$(`${ABS('A')} = (2·5) − (3·2) = 10 − 6 = 4`))+
  step('الخطوة 2 (قانون النظير الضربي: نبدل عناصر القطر الرئيسي ونعكس إشارات القطر الفرعي):',M$(`<em>A⁻¹ = ${FR(1,4)} ${MTX([[5,-3],[-2,2]])}</em>`))],
 ['8- أوجد ناتج ضرب العددين المركبين: <bdi dir="ltr">(2 + 3i)(5 − 4i)</bdi>',
  step('الخطوة 1 (التوزيع):',M$('= 10 − 8i + 15i − 12i²'))+
- step('الخطوة 2 (التعويض عن i² = -1):',M$('= 10 + 7i − 12(-1) = 10 + 7i + 12'))+
+ step('الخطوة 2 (التعويض عن i² = −1):',M$('= 10 + 7i − 12(−1) = 10 + 7i + 12'))+
  step('النتيجة النهائية:',M$('<em>22 + 7i</em>'))],
 ['9- استخدم القسمة التركيبية لإيجاد ناتج: <bdi dir="ltr">(x³ − 4x² + 5x − 2) ÷ (x − 1)</bdi>',
- step('الخطوة 1: نضع العدد 1 في الصندوق، ومعاملات كثيرة الحدود هي 1, -4, 5, -2.','')+
- step('الخطوة 2 (تنفيذ القسمة):',M$('1 | 1  -4  5  -2  →  1  -3  2  | 0'))+
+ step('الخطوة 1: نضع العدد 1 في الصندوق، ومعاملات كثيرة الحدود هي 1, −4, 5, −2.','')+
+ step('الخطوة 2 (تنفيذ القسمة):',M$('1 | 1  −4  5  −2  →  1  −3  2  | 0'))+
  step('النتيجة النهائية:',M$('<em>x² − 3x + 2</em> والباقي 0'))],
 [`10- أوجد الدالة العكسية للدالة: <bdi dir="ltr">f(x) = ${FR('x + 5',2)}</bdi>`,
  step('الخطوة 1 (نستبدل f(x) بـ y):',M$(`y = ${FR('x + 5',2)}`))+
