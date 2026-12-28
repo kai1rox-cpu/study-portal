@@ -57,20 +57,22 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 .rad>.sym{font-size:1.15em;line-height:1;display:flex;align-items:center;padding-right:1px;font-weight:700}
 .rad>.body{border-top:1.8px solid currentColor;padding:1px 4px 0 2px;display:inline-flex;align-items:center}
 /* القيمة المطلقة */
-.abs{display:inline-block;border-left:1.8px solid currentColor;border-right:1.8px solid currentColor;padding:0 4px;margin:0 2px;line-height:1.15;direction:ltr;unicode-bidi:isolate}
-/* المصفوفات والمحددات — خطوط قريبة وملاصقة للأرقام */
-.mtx,.det{display:inline-table;width:auto!important;vertical-align:middle;border-collapse:collapse;margin:0 3px;direction:ltr;unicode-bidi:isolate}
-.mtx{border-left:2px solid currentColor;border-right:2px solid currentColor;border-top:0;border-bottom:0;position:relative}
-.det{border-left:1.8px solid currentColor;border-right:1.8px solid currentColor}
+.abs{display:inline-flex;align-items:center;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px;line-height:1.15}
+.abs::before,.abs::after{content:"";align-self:stretch;width:1.8px;background:currentColor}
+.abs::before{margin-right:3px}.abs::after{margin-left:3px}
+/* المصفوفات بأقواس حقيقية (غير مربعة) والمحددات بخطوط قريبة */
+.mtx-wrap{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px}
+.mtx-wrap::before,.mtx-wrap::after{content:"";width:7px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;flex:none}
+.mtx-wrap::before{border-left:2px solid currentColor;border-radius:7px 0 0 7px;margin-right:1px}
+.mtx-wrap::after{border-right:2px solid currentColor;border-radius:0 7px 7px 0;margin-left:1px}
+.mtx,.det{display:inline-table;width:auto!important;vertical-align:middle;border-collapse:collapse;margin:0!important;direction:ltr;unicode-bidi:isolate}
+.det{margin:0 2px!important;border-left:1.8px solid currentColor;border-right:1.8px solid currentColor}
 .mtx td,.det td{border:0!important;padding:1px 4px!important;text-align:center!important;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mtx tr:first-child td:first-child{border-top:1.8px solid currentColor!important}
-.mtx tr:last-child td:first-child{border-bottom:1.8px solid currentColor!important}
-.mtx tr:first-child td:last-child{border-top:1.8px solid currentColor!important}
-.mtx tr:last-child td:last-child{border-bottom:1.8px solid currentColor!important}
 .math{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.1rem;margin:6px 0;overflow-x:auto;line-height:1.7}
-.math em{white-space:nowrap;display:inline-block;font-style:normal;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:1px 7px;vertical-align:middle}
+.math em{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:1px 7px;vertical-align:middle}
 .step{margin:10px 0;padding-inline-start:12px;border-inline-start:3px solid #3b78c4}.step strong{display:block;font-weight:500}
 .ex{border-bottom:1px solid #8886;padding:8px 0 14px;break-inside:avoid}
+.essay-sol{margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.04);border-inline-start:3px solid var(--hi)}
 .orb{display:inline-block;margin:0 10px}.orb>span{display:flex}.orb i{display:block;min-width:36px;font-style:normal;border:2px solid currentColor;margin-inline-start:-2px}
 .lewis{display:inline-block;line-height:1.1;font-size:1.5rem}
 .svg-wrap{margin:14px auto;max-width:560px;text-align:center}
@@ -170,7 +172,7 @@ const T=(rows,cls='')=>{
   return `<${i?'td':'th'}${isEn?' class="en"':''}${lbl}>${c}</${i?'td':'th'}>`;
  }).join('')}</tr>`).join('')}</table>`;
 };
-const MTX=rows=>`<table class="mtx">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const MTX=rows=>`<span class="mtx-wrap"><table class="mtx">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table></span>`;
 const DET=rows=>`<table class="det">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
 const RAD=(x,n='')=>`<span class="rad">${n?`<span class="idx">${n}</span>`:''}<span class="sym">√</span><span class="body">${x}</span></span>`;
 const ABS=x=>`<span class="abs">${x}</span>`;
@@ -394,7 +396,7 @@ const mathSummary=[
 
 const mathQuiz=[
 ...mathMCQ.map(([q,a,wr])=>({t:'m',p:'اختيار من متعدد',q,o:[a,...wr],a,why:a})),
-...mathTF.map(([q,a])=>({t:'m',p:'صح أو خطأ',q,o:['صح','خطأ'],a,why:`الإجابة الصحيحة: ${a}`}))
+...mathTF.map(([q,a])=>({t:'tf',p:'صح أو خطأ',q,o:['صح','خطأ'],a,why:`الإجابة الصحيحة: ${a}`}))
 ];
 
 const physStudy=[['الفصل','الموضوع','الصفحات'],
@@ -517,7 +519,7 @@ const physQuiz=[
 {t:'m',p:'الحرارة',q:'درجة غليان الماء على مقياس الكلفن (K) تساوي:',o:['373.15','273.15','100.00','212.00'],a:'373.15',why:'373.15 K يقابل 100 °C و 212 °F.'},
 {t:'m',p:'الحرارة',q:'درجة تجمد الماء على مقياس الفهرنهايت (°F) تساوي:',o:['32.00','0.00','273.15','-273.15'],a:'32.00',why:'32.00 °F يقابل 0 °C و 273.15 K.'},
 {t:'m',p:'الحرارة',q:'الصفر المطلق على مقياس السلسيوس (°C) يساوي:',o:['-273.15','-459.67','0.00','32.00'],a:'-273.15',why:'0.00 K يقابل -273.15 °C و -459.67 °F.'},
-{t:'m',p:'الحرارة',q:'من طرق انتقال الحرارة من جسم إلى آخر:',o:['التوصيل والحمل والإشعاع الحراري','الانتشار والتدفق','الاحتكاك والدوران','الطرد المركزي'],a:'التوصيل والحمل والإشعاع الحراري',why:'الطرق الثلاث هي: التوصيل الحراري، الحمل الحراري، والإشعاع الحراري.'}];
+{t:'m',p:'الحرارة',q:'من طرق انتقال الحرارة من جسم إلى جسم آخر:',o:['التوصيل والحمل والإشعاع الحراري','الانتشار والتدفق','الاحتكاك والدوران','الطرد المركزي'],a:'التوصيل والحمل والإشعاع الحراري',why:'الطرق الثلاث هي: التوصيل الحراري، الحمل الحراري، والإشعاع الحراري.'}];
 
 const chemStudy=[['القسم','المحتوى','عدد الأسئلة'],
 ['أولاً: الاختيار من متعدد','الموجات، الروابط، التغيرات الفيزيائية، الغازات، الجدول الدوري، حالات المادة','20 سؤال'],
@@ -735,14 +737,14 @@ function startQuiz(){
  quiz.forEach((q,i)=>{if(q.t=='r'){picked[i]=[];chips(i)}});
 }
 function startMathQuiz(){
- picked={};quiz=mathQuiz;order=quiz.map(q=>shuffle(q.o));
+ picked={};quiz=mathQuiz;order=quiz.map(q=>q.t=='tf'?['صح','خطأ']:shuffle(q.o));
  $('#c').innerHTML=`<div class="bar"><span><button onclick="pdf('qb')">PDF بدون حل</button> <button class="main" onclick="pdf('qs')">PDF مع الحل</button></span></div>`+quiz.map((q,i)=>{
   const b=order[i].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('');
   const hdr=i===0?'<div class="sec-head">السؤال الأول: اختر الإجابة الصحيحة (1–35)</div>':i===35?'<div class="sec-head">السؤال الثاني: ضع علامة (√) أو (X) (36–55)</div>':'';
   return `${hdr}<div class="q" id="box${i}"><b>${i+1}. ${q.p}</b><div>${q.q}</div>${b}<div class="fb" hidden></div></div>`;
  }).join('')+
- `<div class="sec-head">السؤال الثالث: الأسئلة المقالية (لا تُصحح تلقائياً)</div>`+
- mathEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--hi)">عرض الحل النموذجي</summary><div style="margin-top:6px">${a}</div></details></div>`).join('')+
+ `<div class="sec-head">السؤال الثالث: الأسئلة المقالية (مع الحل النموذجي)</div>`+
+ mathEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><div class="essay-sol">${a}</div></div>`).join('')+
  `<div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين الإجابات؟')){startMathQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
 }
 function startPhysQuiz(){
@@ -766,11 +768,11 @@ function startChemQuiz(){
 function chips(i){const p=picked[i];$('#q'+i).innerHTML=`<div class="chips" style="border-bottom:1px solid var(--line)">${p.map((k,n)=>`<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}</div><div class="chips">${order[i].map((w,k)=>p.includes(k)?'':`<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}</div>`}
 function check(){let s=0;
  quiz.forEach((q,i)=>{let ok;
-  if(q.t=='m'){const r=$(`[name=q${i}]:checked`);ok=r&&order[i][r.value]==q.a}
+  if(q.t=='m'||q.t=='tf'){const r=$(`[name=q${i}]:checked`);ok=r&&order[i][r.value]==q.a}
   if(q.t=='f')ok=[q.a,...q.alt].some(a=>norm(a)==norm($('#q'+i).value));
   if(q.t=='o')ok=q.a.map((a,k)=>{let good=false;document.getElementsByName(`q${i}_${k}`).forEach(r=>{const hit=q.opts[r.value]==a,l=r.parentElement;l.classList.toggle('right',hit);l.classList.toggle('wrong',r.checked&&!hit);if(r.checked&&hit)good=true});return good}).every(Boolean);
   if(q.t=='r')ok=norm(picked[i].map(k=>order[i][k]).join(' '))==norm(q.a);
-  s+=ok?1:0;if(q.t=='m')document.getElementsByName('q'+i).forEach(r=>{const l=r.parentElement;l.classList.toggle('right',order[i][r.value]==q.a);l.classList.toggle('wrong',r.checked&&order[i][r.value]!=q.a)});const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
+  s+=ok?1:0;if(q.t=='m'||q.t=='tf')document.getElementsByName('q'+i).forEach(r=>{const l=r.parentElement;l.classList.toggle('right',order[i][r.value]==q.a);l.classList.toggle('wrong',r.checked&&order[i][r.value]!=q.a)});const box=$('#box'+i),f=box.querySelector('.fb');box.className='q '+(ok?'ok':'no');f.hidden=ok;
   f.innerHTML=ok?'':`الإجابة الصحيحة:<div ${sub===1||sub===2||sub===3?'':'class="en"'}>${q.t=='o'?`DO: ${q.a[0]} | IO: <bdi>${q.a[1]}</bdi>`:q.a}</div>الشرح: ${q.why}`});
  $('#score').textContent=`نتيجتك: ${s} من ${quiz.length}`;$('#score').scrollIntoView({block:'center'})}
 home();
