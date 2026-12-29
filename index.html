@@ -51,16 +51,13 @@ textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px
 .opt-correct{border:1.5px solid #000;background:#ececec;color:#000;font-weight:800}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
 .fr>span{padding:0 5px}.fr>span+span{border-top:1.5px solid currentColor}
-/* الجذور مع خط علوي متصل */
 .rad{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px;line-height:1.15}
 .rad>.idx{font-size:.62em;line-height:1;align-self:flex-start;margin-right:-2px;margin-top:-1px;font-weight:700}
 .rad>.sym{font-size:1.15em;line-height:1;display:flex;align-items:center;padding-right:1px;font-weight:700}
 .rad>.body{border-top:1.8px solid currentColor;padding:1px 4px 0 2px;display:inline-flex;align-items:center}
-/* القيمة المطلقة */
 .abs{display:inline-flex;align-items:center;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px;line-height:1.15}
 .abs::before,.abs::after{content:"";align-self:stretch;width:1.8px;background:currentColor}
 .abs::before{margin-right:3px}.abs::after{margin-left:3px}
-/* المصفوفات بأقواس حقيقية (غير مربعة) والمحددات بخطوط قريبة */
 .mtx-wrap{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate;margin:0 2px}
 .mtx-wrap::before,.mtx-wrap::after{content:"";width:7px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;flex:none}
 .mtx-wrap::before{border-left:2px solid currentColor;border-radius:7px 0 0 7px;margin-right:1px}
@@ -525,7 +522,7 @@ const chemStudy=[['القسم','المحتوى','عدد الأسئلة'],
 ['أولاً: الاختيار من متعدد','الموجات، الروابط، التغيرات الفيزيائية، الغازات، الجدول الدوري، حالات المادة','20 سؤال'],
 ['ثانياً: المصطلح العلمي','الرنين، التدفق، طاقة التأين، المادة الصلبة البلورية، القاعدة الثمانية، الميل الإلكتروني','6 مصطلحات'],
 ['ثالثاً: صح أو خطأ','أعداد الكم والمجالات، اللزوجة، التوتر السطحي، الرابطة الأيونية، طاقة التأين','5 فقرات'],
-['رابعاً: الأسئلة المقالية','الحسابات الكيميائية، التوزيع الإلكتروني، دالتون، القانون العام للغازات، بويل، تحديد الموقع','6 مسائل']];
+['رابعاً: الأسئلة المقالية','الحسابات الكيميائية، التوزيع الإلكتروني، دالتون، القانون العام للغازات، بويل، تحديد الموقع','5 مسائل']];
 
 const chemMCQ=[
 ['أقصر مسافة بين قمتين متتاليتين أو قاعين متتاليين:','الطول الموجي (λ)',['التردد','سعة الموجة','طاقة الكم']],
@@ -572,9 +569,9 @@ const chemEssay=[
  step('التوزيع: 6 إلكترونات نعبيها من الأقل طاقة',M$('1s² 2s² 2p²'))+
  step('مربعات الأسهم (في p نحط سهم في كل مربع قبل ما نزاوج: قاعدة هوند)',M$(orb('1s','↑↓')+orb('2s','↑↓')+orb('2p','↑','↑',' ')))+
  step('التمثيل النقطي: 4 إلكترونات في المستوى الخارجي، يعني 4 نقاط',M$('<span class="lewis">·<br>· C ·<br>·</span>'))],
-['3. الضغط الكلي لخليط N₂ و CO₂ و O₂ يساوي <bdi dir="ltr">0.97 atm</bdi>، وضغط CO₂ الجزئي <bdi dir="ltr">0.70 atm</bdi>، وضغط N₂ الجزئي <bdi dir="ltr">0.12 atm</bdi>. احسب الضغط الجزئي لـ O₂.',
+['3. الضغط الكلي لخليط N₂ و CO₂ و O₂ يساوي <bdi dir="ltr">0.97 atm</bdi>، وضغط CO₂ الجزئي <bdi dir="ltr">0.7 atm</bdi>، وضغط N₂ الجزئي <bdi dir="ltr">0.2 atm</bdi>. احسب الضغط الجزئي لـ O₂.',
  step('قانون دالتون: الضغط الكلي = مجموع الضغوط الجزئية',M$('P<sub>total</sub> = P<sub>N₂</sub> + P<sub>CO₂</sub> + P<sub>O₂</sub>'))+
- step('نخلي المطلوب لحاله ثم نعوض',M$('P<sub>O₂</sub> = 0.97 − 0.70 − 0.12 = <em>0.15 atm</em>'))],
+ step('نخلي المطلوب لحاله ثم نعوض',M$('P<sub>O₂</sub> = 0.97 − 0.7 − 0.2 = <em>0.07 atm</em>'))],
 ['4. اكتب القانون العام للغازات مع تعريف كل حد.',
  step('القانون',M$(`${FR('P₁V₁','T₁')} = ${FR('P₂V₂','T₂')}`))+
  step('الحدود: P الضغط، V الحجم، T الحرارة بالكلفن. رقم 1 قبل التغير ورقم 2 بعده.','')],
@@ -582,11 +579,10 @@ const chemEssay=[
  step('الحرارة ثابتة، إذن نستخدم قانون بويل',M$('P₁V₁ = P₂V₂'))+
  step('نقسم الطرفين على V₂ ثم نعوض',M$(`P₂ = ${FR('P₁V₁','V₂')} = ${FR('0.988 atm × 1.0 L','2.0 L')} = <em>0.494 atm</em>`))+
  step('تأكد: الحجم تضاعف فالضغط صار النصف.','')],
-['6. حدد الفئة والدورة والمجموعة: (أ) <bdi dir="ltr">[Ar] 4s² 3d¹⁰ 4p⁵</bdi>  (ب) <bdi dir="ltr">[Ar] 4s² 3d¹⁰ 4p⁶</bdi>',
+['6. حدد الفئة والدورة والمجموعة لـ <bdi dir="ltr">[Ar] 4s² 3d¹⁰ 4p⁶</bdi>',
  step('الفئة: آخر حرف p، إذن فئة p. الدورة: أكبر رقم 4، إذن الدورة الرابعة.','')+
  step('المجموعة: نجمع إلكترونات s و d و p بعد القوس','')+
- step('(أ) البروم Br',M$('2 + 10 + 5 = <em>17</em>'))+
- step('(ب) الكريبتون Kr',M$('2 + 10 + 6 = <em>18</em>'))]];
+ step('الكريبتون Kr',M$('2 + 10 + 6 = <em>18</em>'))]];
 
 const chemSummary=[
 ['أولاً: الاختيار من متعدد',T([['#','السؤال','الإجابة'],...chemMCQ.map(([q,a],i)=>[String(i+1),q,`<b>${a}</b>`])])],
@@ -761,8 +757,8 @@ function startChemQuiz(){
   if(q.t=='f')b=`<input id="q${i}" class="term" style="direction:rtl" autocomplete="off" spellcheck="false" placeholder="اكتب المصطلح العلمي" onfocus="lastTerm=this" oninput="markTerms()">`;
   const hdr=i===0?'<div class="sec-head">أولاً: الاختيار من متعدد (1–20)</div>':i===20?'<div class="sec-head">ثانياً: المصطلح العلمي (21–26)</div>'+termBank():i===26?'<div class="sec-head">ثالثاً: صح أو خطأ (27–31)</div>':'';
   return `${hdr}<div class="q" id="box${i}"><b>${i+1}. ${q.p}</b><div>${q.q}</div>${b}<div class="fb" hidden></div></div>`}).join('')+
-  `<div class="sec-head">رابعاً: الأسئلة المقالية (لا تُصحح تلقائياً)</div>`+
-  chemEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--hi)">عرض الحل النموذجي</summary><div style="margin-top:6px">${a}</div></details></div>`).join('')+
+  `<div class="sec-head">رابعاً: الأسئلة المقالية (مع الحل النموذجي)</div>`+
+  chemEssay.map(([q,a])=>`<div class="q"><b>${q}</b><textarea rows="3" placeholder="اكتب حلك هنا..."></textarea><div class="essay-sol">${a}</div></div>`).join('')+
   `<div id="score" role="status"></div><button class="main" onclick="check()">تحقق من الإجابات</button> <button onclick="if(confirm('إعادة تعيين الإجابات؟')){startChemQuiz();scrollTo(0,0)}">إعادة الاختبار</button>`;
 }
 function chips(i){const p=picked[i];$('#q'+i).innerHTML=`<div class="chips" style="border-bottom:1px solid var(--line)">${p.map((k,n)=>`<button class="on" onclick="picked[${i}].splice(${n},1);chips(${i})">${order[i][k]}</button>`).join('')}</div><div class="chips">${order[i].map((w,k)=>p.includes(k)?'':`<button onclick="picked[${i}].push(${k});chips(${i})">${w}</button>`).join('')}</div>`}
