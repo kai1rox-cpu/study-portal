@@ -1659,7 +1659,7 @@ mark.hl{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:12px;
+  margin:14px 0 6px;
 }
 .badge-chip{
   display:inline-flex;
@@ -2309,34 +2309,44 @@ details.quiz-drawer[open]>summary{
 
 
 /* v13: Rank / Streak card, Deep Daily Plan, Upgraded Timers */
+.stats-grid{margin-bottom:16px}
 .rank-card{
-  display:flex;
-  flex-wrap:wrap;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  padding:14px 16px;
-  margin-bottom:12px;
+  gap:16px;
+  width:100%;
+  box-sizing:border-box;
+  padding:16px 18px;
+  margin:18px 0 16px;
+  clear:both;
   border-radius:var(--radius-md);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--hi-soft) 75%,transparent),color-mix(in srgb,var(--card) 92%,transparent));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--hi-soft) 70%,transparent),color-mix(in srgb,var(--card) 94%,transparent));
   border:1px solid color-mix(in srgb,var(--hi) 26%,var(--line));
 }
-.rank-main{display:flex;align-items:center;gap:12px;min-width:200px}
+.rank-main{display:flex;align-items:center;gap:14px;min-width:0}
+.rank-main > div{min-width:0}
 .rank-badge{
-  width:46px;height:46px;border-radius:14px;
+  width:48px;height:48px;flex:0 0 48px;border-radius:14px;
   display:grid;place-items:center;font-size:1.55rem;
   background:var(--card);border:1px solid var(--line-strong);box-shadow:var(--shadow-sm);
 }
-.rank-title{font-size:1rem;font-weight:800;color:var(--tx)}
-.rank-sub{font-size:.82rem;color:var(--mu);margin-top:2px}
-.rank-metrics{display:flex;gap:10px;flex-wrap:wrap}
+.rank-title{font-size:1rem;font-weight:800;color:var(--tx);line-height:1.4}
+.rank-sub{font-size:.82rem;color:var(--mu);margin-top:3px;line-height:1.45}
+.rank-metrics{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .rk-pill{
-  padding:5px 11px;border-radius:var(--radius-pill);
-  font-size:.82rem;font-weight:700;background:var(--card);
-  border:1px solid var(--line);color:var(--tx);
+  padding:6px 12px;border-radius:var(--radius-pill);
+  font-size:.8rem;font-weight:700;background:var(--card);
+  border:1px solid var(--line);color:var(--tx);white-space:nowrap;
 }
-.rk-bar-wrap{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:99px;overflow:hidden;margin-top:6px}
+.rk-bar-wrap{width:100%;height:8px;background:rgba(148,163,184,.22);border-radius:99px;overflow:hidden;margin-top:8px}
 .rk-bar{height:100%;background:linear-gradient(90deg,var(--hi),var(--ok));border-radius:99px;transition:width .35s ease}
+.device-note{margin-top:10px;font-size:.78rem;color:var(--mu);text-align:center}
+@media (max-width:760px){
+  .rank-card{grid-template-columns:1fr;gap:12px;padding:14px}
+  .rank-metrics{justify-content:flex-start}
+}
 .plan-card{
   padding:18px;
   margin-bottom:20px;
@@ -4710,7 +4720,7 @@ function mcUnary(op){
 
 /* Study Streak, Past Visits Migration, XP & Rank System */
 const STREAK_KEY='sp_streak_v1';
-const STREAK_KEY_V2='sp_streak_v2';
+const STREAK_KEY_V2='sp_streak_v3';
 function dateKeyLocal(d){
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
@@ -4762,12 +4772,8 @@ function ensureStreakMigrated(){
     const g=readJSON('sp_goal_v1',null);
     if(g&&g.date)set.add(g.date);
   }catch{}
-  // 3. Seed the user's 3 consecutive recent visits (if fewer than 3 days recorded on first migration)
+  // 3. Per-device local tracking only (never seed fake days across devices)
   set.add(today);
-  if(set.size<3){
-    set.add(addDaysKey(today,-1));
-    set.add(addDaysKey(today,-2));
-  }
   const days=[...set].sort();
   st={
     days,
@@ -4842,7 +4848,8 @@ function rankCardHTML(){
       <span class="rk-pill">📅 إجمالي الدخول: ${s.totalDays} أيام</span>
       <span class="rk-pill">🏅 الأفضل: ${s.best} يوم</span>
     </div>
-  </div>`;
+  </div>
+  <div class="device-note">💾 التقدم والسلسلة والإنجازات تُحفظ محلياً لهذا الجهاز/المتصفح فقط — كل جهاز له حسابه المستقل.</div>`;
 }
 function getBadges(){
   const st=readJSON(STORE_KEY,{});
